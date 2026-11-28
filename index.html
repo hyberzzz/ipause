@@ -8,6 +8,8 @@
 <!-- Website Favicon -->
 <link rel="icon" type="image/png" href="ipause%20black%20site.png">
 <link rel="apple-touch-icon" href="ipause%20black%20site.png">
+<!-- Preload preloader wallpaper logo so it appears immediately with the orange screen -->
+<link rel="preload" as="image" href="ipause%20orange%20site.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Typography: Bricolage Grotesque (headings), Poppins (body), Source Serif 4 (calm upright serif for nav, marquee, eyebrows & footer) -->
@@ -372,9 +374,15 @@ footer{
 #pill button:first-child{background:var(--or);color:#0B0B0B}
 .rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
 
-/* ===== PRELOADER (ORANGE WALLPAPER + 0-100 COUNTER + SMALL BOTTOM-LEFT LOGO) ===== */
+/* ===== PRELOADER (ORANGE WALLPAPER WITH BIGGER BOTTOM-LEFT IMAGE BAKED IN + 0-100 COUNTER) ===== */
 #load{
- position:fixed;inset:0;z-index:200;background:var(--or);color:#0B0B0B;
+ position:fixed;inset:0;z-index:200;
+ background-color:var(--or);
+ background-image:url('ipause%20orange%20site.png');
+ background-repeat:no-repeat;
+ background-position:left 32px bottom 28px;
+ background-size:clamp(160px,24vw,300px) auto;
+ color:#0B0B0B;
  display:grid;place-items:center;
  transition:transform .85s cubic-bezier(.7,0,.2,1),visibility .85s;
 }
@@ -384,12 +392,11 @@ footer{
  font-variant-numeric:tabular-nums;
  letter-spacing:-.03em;
 }
-.load-logo{
- position:absolute;left:28px;bottom:28px;
- height:30px;width:auto;display:block;
-}
 @media(max-width:640px){
- .load-logo{left:20px;bottom:24px;height:24px}
+ #load{
+  background-position:left 20px bottom 24px;
+  background-size:clamp(140px,42vw,210px) auto;
+ }
 }
 
 /* ===== ANIMATION LAYER ===== */
@@ -420,10 +427,9 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 </style>
 </head>
 <body>
-<!-- PRELOADER: 0-100 Counter + small bottom-left "ipause orange site.png" -->
+<!-- PRELOADER: Orange wallpaper with "ipause orange site.png" baked into bottom-left + 0-100 Counter -->
 <div id="load" aria-hidden="true">
  <span class="load-count" id="loadCount">0</span>
- <img class="load-logo" src="ipause%20orange%20site.png" alt="ipause">
 </div>
 <div id="bar"></div><div id="cur"></div>
 
@@ -715,7 +721,6 @@ if(rm){
  const loadDur=1500,loadStart=performance.now();
  (function countStep(now){
   const t=Math.min((now-loadStart)/loadDur,1);
-  // Smooth ease-in-out progress from 0 to 100
   const eased=t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
   loadCount.textContent=Math.round(eased*100);
   if(t<1){
