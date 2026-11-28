@@ -37,7 +37,19 @@ h3{font-size:1.25rem}
  letter-spacing:.01em;opacity:.86;margin-bottom:16px;
 }
 .lead{max-width:62ch;opacity:.88;margin-bottom:30px}
-.btn{display:inline-block;padding:13px 24px;border-radius:99px;border:1.5px solid var(--or);font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;background:none;color:var(--fg);font-family:var(--body)}
+/* Crisp SVG arrows (prevents iOS Safari blue emoji boxes) */
+.ico{
+ display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:none;
+ stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+ transition:transform .2s;
+}
+.links a:hover .ico,.dm-quick a:hover .ico,.btn:hover .ico{transform:translate(2px,-2px)}
+.btn:hover .ico-r{transform:translateX(3px)}
+.btn{
+ display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:99px;
+ border:1.5px solid var(--or);font-weight:600;font-size:.95rem;transition:.25s;
+ cursor:pointer;background:none;color:var(--fg);font-family:var(--body);
+}
 .btn:hover{background:var(--or);color:#0B0B0B;transform:translateY(-2px)}
 .btn.fill{background:var(--or);color:#0B0B0B}
 .btn.fill:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
@@ -133,30 +145,31 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .dm-quick{display:grid;gap:9px;margin-bottom:20px}
 .dm-quick a{
  padding:12px 16px;border:1px solid rgba(224,115,37,.65);border-radius:99px;
- font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;transition:.2s;
+ font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:12px;transition:.2s;
 }
 .dm-quick a:hover{background:var(--or);color:#0B0B0B;border-color:var(--or)}
 .dm-actions{display:flex;flex-wrap:wrap;gap:10px}
 .dm-actions button,.dm-actions a{
+ display:inline-flex;align-items:center;gap:6px;
  padding:10px 16px;border-radius:99px;border:1px solid rgba(251,247,241,.25);
  font:600 .84rem var(--body);color:#FBF7F1;background:none;cursor:pointer;transition:.2s;
 }
 .dm-actions button:hover,.dm-actions a:hover{border-color:var(--or);color:var(--or)}
 
-/* ===== HERO WITH ELEVATED COVER IMAGE ===== */
+/* ===== HERO WITH "Add a heading 3.png" COVER IMAGE ===== */
 .hero{
  padding:56px 0 64px;border:0;position:relative;overflow:hidden;
  min-height:min(86vh,780px);display:flex;align-items:center;
 }
 .herobg{position:absolute;inset:0;z-index:0}
-.herobg img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.78;display:block;transition:opacity .4s}
+.herobg img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.8;display:block;transition:opacity .4s}
 .herobg::after{
  content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(11,11,11,.38) 0%,rgba(11,11,11,.56) 68%,var(--bg) 100%);
+ background:linear-gradient(180deg,rgba(11,11,11,.36) 0%,rgba(11,11,11,.56) 68%,var(--bg) 100%);
  transition:background .4s;
 }
-[data-theme=light] .herobg img{opacity:.7}
-[data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.52) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%)}
+[data-theme=light] .herobg img{opacity:.72}
+[data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.5) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(2.6rem,9.2vw,7.6rem);margin-bottom:24px;text-shadow:0 4px 28px rgba(0,0,0,.22)}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
@@ -171,6 +184,20 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
  background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(8px);
 }
 .quick a:hover{background:var(--or);color:#0B0B0B}
+
+/* ===== SECTION BACKGROUND IMAGE LAYER (Creative Services & Educational Services) ===== */
+.sec-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.sec-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.sec-bg::after{content:"";position:absolute;inset:0}
+#agency .sec-bg img{opacity:.38}
+#agency .sec-bg::after{
+ background:linear-gradient(180deg,rgba(11,11,11,.62) 0%,rgba(11,11,11,.76) 45%,rgba(11,11,11,.88) 100%);
+}
+#edutainment .sec-bg img{opacity:.34}
+#edutainment .sec-bg::after{
+ background:linear-gradient(180deg,rgba(244,244,244,.72) 0%,rgba(244,244,244,.84) 45%,rgba(244,244,244,.92) 100%);
+}
+#agency .wrap,#agency .bigrow,#edutainment .wrap,#edutainment .bigrow{position:relative;z-index:2}
 
 /* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-bottom:60px;background:var(--soft)}
@@ -197,32 +224,46 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 /* tabs (Creative Services — 2 services) */
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
 @media(max-width:600px){.tabs{grid-template-columns:1fr}}
-.tab{text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--fg);font:600 1.05rem var(--body);cursor:pointer;transition:.25s}
-.tab small{display:block;font-weight:400;opacity:.6;margin-top:2px}
+.tab{
+ text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:16px;
+ background:rgba(11,11,11,.55);backdrop-filter:blur(8px);
+ color:var(--fg);font:600 1.05rem var(--body);cursor:pointer;transition:.25s;
+}
+.tab small{display:block;font-weight:400;opacity:.65;margin-top:2px}
 .tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:#0B0B0B}
 .tab[aria-selected=true] small{opacity:.82}
 .panel{padding:34px 0;animation:up .5s forwards;opacity:0}
 .panel[hidden]{display:none}
 .panel h3{font-size:clamp(1.5rem,3.5vw,2.4rem);margin-bottom:10px}
 .steps{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
-.steps li{counter-increment:s;padding:16px;border-left:3px solid var(--or);background:var(--soft);border-radius:0 12px 12px 0;font-weight:500}
+.steps li{
+ counter-increment:s;padding:16px;border-left:3px solid var(--or);
+ background:rgba(11,11,11,.6);backdrop-filter:blur(6px);
+ border-radius:0 12px 12px 0;font-weight:500;
+}
 .steps li::before{content:counter(s)".";color:var(--or);margin-right:6px;font-family:var(--head)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:50px 0 34px}
-.card{padding:24px;border:1px solid var(--line);border-radius:18px;transition:.3s}
+.card{
+ padding:24px;border:1px solid var(--line);border-radius:18px;
+ background:rgba(11,11,11,.62);backdrop-filter:blur(8px);transition:.3s;
+}
 .card:hover{border-color:var(--or);transform:translateY(-4px)}
-.card p{font-size:.9rem;opacity:.8;margin-top:8px}
+.card p{font-size:.9rem;opacity:.85;margin-top:8px}
 
-/* ===== EDUCATIONAL SERVICES (#F4F4F4 OFF-WHITE / LIGHT-GREY THEME) ===== */
+/* ===== EDUCATIONAL SERVICES (#F4F4F4 OFF-WHITE / LIGHT-GREY + "website cover 1.png") ===== */
 #edutainment{
  --bg:#F4F4F4;
  --fg:#0B0B0B;
- --line:rgba(11,11,11,.14);
+ --line:rgba(11,11,11,.15);
  --soft:rgba(11,11,11,.045);
  background:#F4F4F4;
  color:#0B0B0B;
 }
-.feature{border:2px solid var(--or);border-radius:26px;padding:clamp(22px,4vw,44px);margin:30px 0;background:#FFFFFF}
-.feature.brand-edu{border:1.5px solid var(--line);background:#EAEAEA}
+.feature{
+ border:2px solid var(--or);border-radius:26px;padding:clamp(22px,4vw,44px);margin:30px 0;
+ background:rgba(255,255,255,.92);backdrop-filter:blur(8px);
+}
+.feature.brand-edu{border:1.5px solid var(--line);background:rgba(234,234,234,.92)}
 .feature.brand-edu:hover{border-color:var(--or)}
 .brand-edu-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
 @media(max-width:780px){.brand-edu-grid{grid-template-columns:1fr}}
@@ -232,37 +273,18 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .stage{padding:20px;border-radius:16px;background:#F4F4F4;border:1px solid var(--line)}
 .stage ol{padding-left:18px;font-size:.9rem;opacity:.85;margin-top:8px}
 .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.tag{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:.9rem;background:#FFFFFF;transition:.25s}
+.tag{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:.9rem;background:rgba(255,255,255,.92);transition:.25s}
 .tag:hover{border-color:var(--or);translate:0 -3px}
 .tag.on{background:var(--or);color:#0B0B0B;border-color:var(--or);font-weight:600}
 .tag i{font-style:normal;font-size:.72rem;margin-left:8px;padding:2px 8px;border-radius:99px;background:rgba(11,11,11,.08)}
 
-/* ===== STORE SECTION (MINIMAL "COMING SOON" WITH COOL ANIMATION) ===== */
+/* ===== STORE SECTION (PLAIN BACKGROUND + COOL TEXT ANIMATION) ===== */
 #store{
  --bg:#0B0B0B;--fg:#FBF7F1;--line:rgba(251,247,241,.14);--soft:rgba(251,247,241,.05);
  background:#0B0B0B;color:#FBF7F1;
- min-height:66vh;display:flex;align-items:center;
+ min-height:58vh;display:flex;align-items:center;
  position:relative;overflow:hidden;padding:110px 0 140px;
 }
-.store-glow{
- position:absolute;left:50%;top:50%;width:min(74vw,520px);height:min(74vw,520px);
- transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(224,115,37,.22) 0%,rgba(224,115,37,0) 68%);
- filter:blur(18px);pointer-events:none;animation:storeBreathe 5.5s ease-in-out infinite;
-}
-.store-ring{
- position:absolute;left:50%;top:50%;width:min(68vw,420px);height:min(68vw,420px);
- margin-left:calc(min(68vw,420px)/-2);margin-top:calc(min(68vw,420px)/-2);
- border:1px dashed rgba(224,115,37,.35);border-radius:50%;
- pointer-events:none;animation:storeOrbit 16s linear infinite;
-}
-.store-ring::after{
- content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;
- width:12px;height:12px;border-radius:50%;background:var(--or);
- box-shadow:0 0 18px var(--or);
-}
-@keyframes storeOrbit{to{transform:rotate(360deg)}}
-@keyframes storeBreathe{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
 .store-inner{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .store-soon{
  font:800 clamp(3rem,11vw,8.6rem)/.94 var(--head);letter-spacing:-.04em;
@@ -276,8 +298,7 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .store-soon .sp{width:.32em;display:inline-block}
 .store-soon .sdot{
  display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--or);
- margin-left:.1em;box-shadow:0 0 22px rgba(224,115,37,.85);
- animation:soonBlink 1.8s ease-in-out infinite;
+ margin-left:.1em;animation:soonBlink 1.8s ease-in-out infinite;
 }
 @keyframes soonWave{
  0%,100%{transform:translateY(0);color:#FBF7F1}
@@ -294,8 +315,9 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 form{display:grid;gap:12px}
 input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:inherit}
 .links{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
-.links a{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:10px 0}
+.links a{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
 .links a:hover{color:var(--or)}
+.links .ico{color:var(--or)}
 
 /* ===== MINIMALIST ORANGE SERIF SOCIAL FOOTER ===== */
 footer{
@@ -314,7 +336,7 @@ footer{
 .foot-socials a:hover{opacity:.72;transform:translateY(-2px)}
 .foot-copy{font-family:var(--serif);color:var(--or);opacity:.88;font-size:1.05rem;letter-spacing:.02em}
 @media(max-width:640px){
- footer{padding:32px 0 96px}
+ footer{padding:32px 0 116px}
  .footbar{padding-right:0}
 }
 
@@ -413,16 +435,16 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
   <div>
    <p class="dm-kicker">Quick links</p>
    <div class="dm-quick">
-    <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a>
-    <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a>
-    <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a>
-    <a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><span>↗</span></a>
-    <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a>
+    <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
+    <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
+    <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
+    <a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
+    <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
    </div>
    <div class="dm-actions">
     <button type="button" id="dmTheme">◐ Switch Theme</button>
     <button type="button" id="dmTour">20-Second Pause Tour</button>
-    <a href="https://wa.me/201114850738" target="_blank" rel="noopener">WhatsApp ↗</a>
+    <a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
    </div>
   </div>
  </div>
@@ -430,7 +452,8 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 
 <main>
 <section class="hero" id="top">
- <div class="herobg" aria-hidden="true"><img src="website%20cover.png" alt=""></div>
+ <!-- HERO COVER: Add a heading 3.png -->
+ <div class="herobg" aria-hidden="true"><img src="Add%20a%20heading%203.png" alt=""></div>
  <div class="wrap">
   <p class="eyebrow">Welcome to our Virtual City</p>
   <h1 id="h1">we don’t just teach. we entertain, <em>educate,</em> empower.</h1>
@@ -479,8 +502,9 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
  </div>
 </section>
 
-<!-- ===== CREATIVE SERVICES (2 SERVICES: BRAND IDENTITY & MARKETING) ===== -->
+<!-- ===== CREATIVE SERVICES (BACKGROUND: website cover.png) ===== -->
 <section id="agency" class="sheet" data-theme="dark">
+ <div class="sec-bg" aria-hidden="true"><img src="website%20cover.png" alt=""></div>
  <div class="bigrow" data-x="-1" style="margin-top:16px">creative services</div>
  <div class="wrap">
   <p class="eyebrow">Creative services • for brands & businesses</p>
@@ -508,14 +532,15 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
    <div class="card"><h3>Follow Up</h3><p>Day-to-day performance tracking and optimization support.</p></div>
   </div>
   <div class="ctas" style="margin-bottom:0">
-   <a class="btn fill" href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery →</a>
+   <a class="btn fill" href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Client Intake & Discovery</span><svg class="ico ico-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8.5 3.5L13 8L8.5 12.5"/></svg></a>
    <a class="btn" href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">View © 2026 Company Profile</a>
   </div>
  </div>
 </section>
 
-<!-- ===== EDUCATIONAL SERVICES (#F4F4F4 BACKGROUND) ===== -->
+<!-- ===== EDUCATIONAL SERVICES (#F4F4F4 + BACKGROUND: website cover 1.png) ===== -->
 <section id="edutainment" class="sheet">
+ <div class="sec-bg" aria-hidden="true"><img src="website%20cover%201.png" alt=""></div>
  <div class="bigrow out" data-x="1" style="margin-top:16px">educational services</div>
  <div class="wrap">
   <p class="eyebrow">Educational services • for youth & brands</p>
@@ -533,7 +558,7 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
     <div class="stage"><h3>Sessions 2–5</h3><p>Flexible follow-ups with ongoing WhatsApp and email support.</p></div>
    </div>
    <div class="ctas" style="margin:0">
-    <a class="btn fill" href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session! →</a>
+    <a class="btn fill" href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><svg class="ico ico-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8.5 3.5L13 8L8.5 12.5"/></svg></a>
     <a class="btn" href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Explore Educational Consulting Service</a>
    </div>
   </div>
@@ -553,7 +578,7 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
      </div>
     </div>
     <div style="display:flex;justify-content:flex-start">
-     <a class="btn fill" href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener">Educational Brand Consultation →</a>
+     <a class="btn fill" href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><svg class="ico ico-r" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8H13M8.5 3.5L13 8L8.5 12.5"/></svg></a>
     </div>
    </div>
   </div>
@@ -566,10 +591,8 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
  </div>
 </section>
 
-<!-- ===== STORE SECTION (COMING SOON) ===== -->
+<!-- ===== STORE SECTION (PLAIN BACKGROUND + ANIMATED TEXT) ===== -->
 <section id="store" class="sheet">
- <div class="store-glow" aria-hidden="true"></div>
- <div class="store-ring" aria-hidden="true"></div>
  <div class="wrap store-inner">
   <p class="eyebrow" style="margin:0;color:var(--or)">Store</p>
   <div class="store-soon" aria-label="Coming soon">
@@ -598,16 +621,16 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
   <div>
    <p class="eyebrow" style="margin-bottom:6px">Direct</p>
    <ul class="links" style="margin-top:0">
-    <li><a href="mailto:ipause.co@icloud.com"><span>ipause.co@icloud.com</span><span>↗</span></a></li>
-    <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp: +20 111 485 0738</span><span>↗</span></a></li>
+    <li><a href="mailto:ipause.co@icloud.com"><span>ipause.co@icloud.com</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp: +20 111 485 0738</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
    </ul>
    <p class="eyebrow" style="margin-top:32px;margin-bottom:6px">Quick forms & profile</p>
    <ul class="links" style="margin-top:0">
-    <li><a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a></li>
-    <li><a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a></li>
-    <li><a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a></li>
-    <li><a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><span>↗</span></a></li>
-    <li><a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a></li>
+    <li><a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
    </ul>
   </div>
  </div>
