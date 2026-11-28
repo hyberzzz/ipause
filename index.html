@@ -3,14 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ipause — creative agency & edutainment collective, Cairo</title>
-<meta name="description" content="ipause is a Cairo creative agency and edutainment collective bridging bold brand strategy with youth empowerment.">
+<title>ipause — creative services & educational collective</title>
+<meta name="description" content="ipause is a hybrid creative agency and edutainment collective bridging bold brand strategy with youth empowerment and educational program design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- 2-Font System: Bricolage Grotesque (headings & accents) + Poppins (body) -->
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<!-- Typography: Bricolage Grotesque (headings), Poppins (body), Newsreader (editorial serif eyebrows & footer socials) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--or:#E07325;--head:'Bricolage Grotesque',sans-serif;--body:'Poppins',sans-serif;--nav:68px}
+:root{
+ --or:#E07325;
+ --head:'Bricolage Grotesque',sans-serif;
+ --body:'Poppins',sans-serif;
+ --serif:'Newsreader',Georgia,serif;
+ --nav:68px;
+}
 [data-theme=dark]{--bg:#0B0B0B;--fg:#FBF7F1;--line:rgba(251,247,241,.16);--soft:rgba(251,247,241,.06)}
 [data-theme=light]{--bg:#FBF7F1;--fg:#0B0B0B;--line:rgba(11,11,11,.18);--soft:rgba(11,11,11,.05)}
 *{box-sizing:border-box;margin:0}
@@ -26,46 +32,39 @@ h1,h2,h3{font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(2rem,5.5vw,4rem);margin-bottom:22px}
 h3{font-size:1.25rem}
 .accent{color:var(--or)}
-.eyebrow{font-size:.85rem;opacity:.82;margin-bottom:18px}
+.eyebrow{
+ font-family:var(--serif);font-style:italic;font-size:1.08rem;
+ letter-spacing:.01em;opacity:.86;margin-bottom:16px;
+}
 .lead{max-width:62ch;opacity:.88;margin-bottom:30px}
 .btn{display:inline-block;padding:13px 24px;border-radius:99px;border:1.5px solid var(--or);font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;background:none;color:var(--fg);font-family:var(--body)}
 .btn:hover{background:var(--or);color:#0B0B0B;transform:translateY(-2px)}
 .btn.fill{background:var(--or);color:#0B0B0B}
 .btn.fill:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 
-/* ===== HEADER & TOP ORANGE-DOT INDICATORS ===== */
+/* ===== CLEAN HEADER ===== */
 header{position:sticky;top:0;z-index:50;height:var(--nav);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:14px}
 .logo{display:flex;align-items:center}
 .logo img{height:34px;width:auto;display:block;transition:opacity .4s}
-/* NEW LOGOS: dark mode = "ipause black site.png", light mode = "ipause white site.png" (swap filenames below if reversed) */
 [data-theme=dark] .logo .l-light,[data-theme=light] .logo .l-dark{display:none}
-nav ul{display:flex;gap:28px;list-style:none;padding:0}
-nav a{font-size:.92rem;font-weight:500;position:relative;padding:6px 0;transition:color .2s}
+nav ul{display:flex;gap:24px;list-style:none;padding:0}
+nav a{font-size:.9rem;font-weight:500;position:relative;padding:6px 0;transition:color .2s;white-space:nowrap}
 nav a::before{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--or);transform:translateX(-50%) scale(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
 nav a:hover,nav a.active{color:var(--or)}
 nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .right{display:flex;align-items:center;gap:10px}
-.icon{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--fg);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:.25s}
-.icon:hover{border-color:var(--or);color:var(--or)}
-/* Orange dot trigger in header (replaces standard hamburger) */
-.dot-trigger{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--or);background:transparent;cursor:pointer;display:grid;place-items:center;transition:.25s}
-.dot-trigger span{width:14px;height:14px;border-radius:50%;background:var(--or);display:block;transition:transform .3s}
-.dot-trigger:hover{background:rgba(224,115,37,.14)}
-.dot-trigger:hover span{transform:scale(1.25)}
-@media(max-width:860px){
+@media(max-width:960px){
  nav{display:none}
- .right .btn{display:none}
+ .right .btn{padding:10px 18px;font-size:.86rem}
 }
 
-/* ===== ORANGE DOT MAIN NAVIGATION SYSTEM (RIGHT RAIL + FLOATING ORB + COMMAND OVERLAY) ===== */
+/* ===== ORANGE DOT MAIN NAVIGATION SYSTEM (RIGHT RAIL + FLOATING ORB + OVERLAY) ===== */
 .dot-rail{
  position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:70;
  display:flex;flex-direction:column;align-items:flex-end;gap:14px;
 }
-.dot-rail a{
- display:flex;align-items:center;gap:10px;padding:4px 0;position:relative;
-}
+.dot-rail a{display:flex;align-items:center;gap:10px;padding:4px 0;position:relative}
 .dot-rail .dlbl{
  font-size:.75rem;font-weight:600;letter-spacing:.03em;padding:4px 10px;border-radius:99px;
  background:var(--fg);color:var(--bg);opacity:0;transform:translateX(8px);
@@ -84,7 +83,7 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 }
 @media(max-width:960px){.dot-rail{display:none}}
 
-/* Persistent Floating Orange Dot Orb */
+/* Persistent Floating Orange Dot Orb (Bottom Right) */
 #dotOrb{
  position:fixed;right:24px;bottom:24px;z-index:110;
  width:56px;height:56px;border-radius:50%;border:0;background:var(--or);cursor:pointer;
@@ -97,14 +96,8 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 }
 @keyframes dotPulse{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.32);opacity:0}}
 #dotOrb:hover{transform:scale(1.1);box-shadow:0 14px 36px rgba(224,115,37,.55)}
-#dotOrb .orb-core{
- width:10px;height:10px;border-radius:50%;background:#0B0B0B;
- transition:transform .3s,opacity .3s;
-}
-#dotOrb .orb-x{
- position:absolute;font:700 1.4rem/1 var(--head);color:#0B0B0B;
- opacity:0;transform:rotate(-90deg) scale(.5);transition:.3s;
-}
+#dotOrb .orb-core{width:10px;height:10px;border-radius:50%;background:#0B0B0B;transition:transform .3s,opacity .3s}
+#dotOrb .orb-x{position:absolute;font:700 1.4rem/1 var(--head);color:#0B0B0B;opacity:0;transform:rotate(-90deg) scale(.5);transition:.3s}
 #dotOrb.open{background:var(--fg)}
 #dotOrb.open .orb-core{transform:scale(0);opacity:0}
 #dotOrb.open .orb-x{opacity:1;transform:none;color:var(--bg)}
@@ -119,26 +112,28 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 }
 #dotMenu.open{opacity:1;pointer-events:auto}
 .dm-box{
- width:min(100%,920px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;
+ width:min(100%,940px);display:grid;grid-template-columns:1.1fr .9fr;gap:40px;
  transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.8,.2,1);
 }
 #dotMenu.open .dm-box{transform:none}
 @media(max-width:760px){.dm-box{grid-template-columns:1fr;gap:28px;margin:auto 0}}
-.dm-kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dm-kicker{
+ font-family:var(--serif);font-style:italic;font-size:1.05rem;
+ color:var(--or);margin-bottom:14px;display:flex;align-items:center;gap:8px;
+}
 .dm-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or)}
-.dm-nav{list-style:none;padding:0;display:grid;gap:6px}
+.dm-nav{list-style:none;padding:0;display:grid;gap:4px}
 .dm-nav a{
  display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(251,247,241,.12);
- font:800 clamp(1.5rem,3.8vw,2.6rem)/1.05 var(--head);transition:color .2s,padding-left .25s;
+ font:800 clamp(1.4rem,3.4vw,2.35rem)/1.05 var(--head);transition:color .2s,padding-left .25s;
 }
 .dm-nav a .dm-dot{width:11px;height:11px;border-radius:50%;border:2px solid rgba(251,247,241,.35);flex:none;transition:.25s}
 .dm-nav a:hover,.dm-nav a.active{color:var(--or);padding-left:10px}
 .dm-nav a:hover .dm-dot,.dm-nav a.active .dm-dot{background:var(--or);border-color:var(--or);transform:scale(1.2)}
-.dm-quick{display:grid;gap:10px;margin-bottom:20px}
+.dm-quick{display:grid;gap:9px;margin-bottom:20px}
 .dm-quick a{
- padding:13px 16px;border:1px solid rgba(224,115,37,.65);border-radius:99px;
- font-size:.88rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;
- transition:.2s;
+ padding:12px 16px;border:1px solid rgba(224,115,37,.65);border-radius:99px;
+ font-size:.86rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;transition:.2s;
 }
 .dm-quick a:hover{background:var(--or);color:#0B0B0B;border-color:var(--or)}
 .dm-actions{display:flex;flex-wrap:wrap;gap:10px}
@@ -154,31 +149,25 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
  min-height:min(86vh,780px);display:flex;align-items:center;
 }
 .herobg{position:absolute;inset:0;z-index:0}
-.herobg img{
- width:100%;height:100%;object-fit:cover;
- object-position:center top; /* Keeps the cover image high & prominent, never pushed low */
- opacity:.78;display:block;transition:opacity .4s;
-}
+.herobg img{width:100%;height:100%;object-fit:cover;object-position:center top;opacity:.78;display:block;transition:opacity .4s}
 .herobg::after{
  content:"";position:absolute;inset:0;
  background:linear-gradient(180deg,rgba(11,11,11,.38) 0%,rgba(11,11,11,.56) 68%,var(--bg) 100%);
  transition:background .4s;
 }
 [data-theme=light] .herobg img{opacity:.7}
-[data-theme=light] .herobg::after{
- background:linear-gradient(180deg,rgba(251,247,241,.52) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%);
-}
+[data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.52) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(2.6rem,9.2vw,7.6rem);margin-bottom:24px;text-shadow:0 4px 28px rgba(0,0,0,.22)}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 em{font-style:normal;color:var(--or);position:relative;display:inline-block}
 @keyframes up{to{opacity:1;transform:none}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
-.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:18px 0 0;border-top:1px dashed var(--line)}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;padding:18px 0 0;border-top:1px dashed var(--line)}
 .quick a{
  display:flex;align-items:center;justify-content:center;text-align:center;
- padding:14px 18px;border:1.5px solid var(--or);border-radius:99px;
- font-weight:500;font-size:.9rem;transition:.25s;
+ padding:13px 16px;border:1.5px solid var(--or);border-radius:99px;
+ font-weight:500;font-size:.86rem;transition:.25s;
  background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(8px);
 }
 .quick a:hover{background:var(--or);color:#0B0B0B}
@@ -205,12 +194,13 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .pillar{padding:24px;border:1px solid var(--line);border-radius:18px}
 .pillar p{font-size:.92rem;opacity:.8;margin-top:8px}
 
-/* tabs */
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
-.tab{flex:1 1 220px;text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--fg);font:600 1rem var(--body);cursor:pointer;transition:.25s}
-.tab small{display:block;font-weight:400;opacity:.6}
+/* tabs (Creative Services — 2 services) */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0}
+@media(max-width:600px){.tabs{grid-template-columns:1fr}}
+.tab{text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--fg);font:600 1.05rem var(--body);cursor:pointer;transition:.25s}
+.tab small{display:block;font-weight:400;opacity:.6;margin-top:2px}
 .tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:#0B0B0B}
-.tab[aria-selected=true] small{opacity:.8}
+.tab[aria-selected=true] small{opacity:.82}
 .panel{padding:34px 0;animation:up .5s forwards;opacity:0}
 .panel[hidden]{display:none}
 .panel h3{font-size:clamp(1.5rem,3.5vw,2.4rem);margin-bottom:10px}
@@ -222,17 +212,79 @@ nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
 .card:hover{border-color:var(--or);transform:translateY(-4px)}
 .card p{font-size:.9rem;opacity:.8;margin-top:8px}
 
-/* edutainment */
-.edu{background:var(--soft)}
-.feature{border:2px solid var(--or);border-radius:26px;padding:clamp(22px,4vw,44px);margin:30px 0}
+/* ===== EDUCATIONAL SERVICES (#F4F4F4 OFF-WHITE / LIGHT-GREY THEME) ===== */
+#edutainment{
+ --bg:#F4F4F4;
+ --fg:#0B0B0B;
+ --line:rgba(11,11,11,.14);
+ --soft:rgba(11,11,11,.045);
+ background:#F4F4F4;
+ color:#0B0B0B;
+}
+.feature{border:2px solid var(--or);border-radius:26px;padding:clamp(22px,4vw,44px);margin:30px 0;background:#FFFFFF}
+.feature.brand-edu{border:1.5px solid var(--line);background:#EAEAEA}
+.feature.brand-edu:hover{border-color:var(--or)}
+.brand-edu-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center}
+@media(max-width:780px){.brand-edu-grid{grid-template-columns:1fr}}
+.edu-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.edu-pills span{padding:7px 14px;border-radius:99px;background:#F4F4F4;border:1px solid var(--line);font-size:.84rem;font-weight:500}
 .stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:26px 0}
-.stage{padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.stage{padding:20px;border-radius:16px;background:#F4F4F4;border:1px solid var(--line)}
 .stage ol{padding-left:18px;font-size:.9rem;opacity:.85;margin-top:8px}
-.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.tag{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:.9rem;transition:.25s}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.tag{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:.9rem;background:#FFFFFF;transition:.25s}
 .tag:hover{border-color:var(--or);translate:0 -3px}
 .tag.on{background:var(--or);color:#0B0B0B;border-color:var(--or);font-weight:600}
-.tag i{font-style:normal;font-size:.72rem;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--soft)}
+.tag i{font-style:normal;font-size:.72rem;margin-left:8px;padding:2px 8px;border-radius:99px;background:rgba(11,11,11,.08)}
+
+/* ===== STORE SECTION (MINIMAL "COMING SOON" WITH COOL ANIMATION) ===== */
+#store{
+ --bg:#0B0B0B;--fg:#FBF7F1;--line:rgba(251,247,241,.14);--soft:rgba(251,247,241,.05);
+ background:#0B0B0B;color:#FBF7F1;
+ min-height:66vh;display:flex;align-items:center;
+ position:relative;overflow:hidden;padding:110px 0 140px;
+}
+.store-glow{
+ position:absolute;left:50%;top:50%;width:min(74vw,520px);height:min(74vw,520px);
+ transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle,rgba(224,115,37,.22) 0%,rgba(224,115,37,0) 68%);
+ filter:blur(18px);pointer-events:none;animation:storeBreathe 5.5s ease-in-out infinite;
+}
+.store-ring{
+ position:absolute;left:50%;top:50%;width:min(68vw,420px);height:min(68vw,420px);
+ margin-left:calc(min(68vw,420px)/-2);margin-top:calc(min(68vw,420px)/-2);
+ border:1px dashed rgba(224,115,37,.35);border-radius:50%;
+ pointer-events:none;animation:storeOrbit 16s linear infinite;
+}
+.store-ring::after{
+ content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;
+ width:12px;height:12px;border-radius:50%;background:var(--or);
+ box-shadow:0 0 18px var(--or);
+}
+@keyframes storeOrbit{to{transform:rotate(360deg)}}
+@keyframes storeBreathe{0%,100%{transform:translate(-50%,-50%) scale(.92);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.12);opacity:1}}
+.store-inner{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.store-soon{
+ font:800 clamp(3rem,11vw,8.6rem)/.94 var(--head);letter-spacing:-.04em;
+ display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:baseline;
+}
+.store-soon .ch{
+ display:inline-block;
+ animation:soonWave 2.8s ease-in-out infinite;
+ animation-delay:calc(var(--i) * .08s);
+}
+.store-soon .sp{width:.32em;display:inline-block}
+.store-soon .sdot{
+ display:inline-block;width:.18em;height:.18em;border-radius:50%;background:var(--or);
+ margin-left:.1em;box-shadow:0 0 22px rgba(224,115,37,.85);
+ animation:soonBlink 1.8s ease-in-out infinite;
+}
+@keyframes soonWave{
+ 0%,100%{transform:translateY(0);color:#FBF7F1}
+ 45%{transform:translateY(-10px);color:var(--or)}
+ 70%{transform:translateY(0);color:#FBF7F1}
+}
+@keyframes soonBlink{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.55);opacity:.45}}
 
 /* contact */
 #contact{padding-bottom:84px}
@@ -245,26 +297,22 @@ input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid 
 .links a{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:10px 0}
 .links a:hover{color:var(--or)}
 
-/* ===== MINIMALIST ORANGE SOCIAL FOOTER (Reference Style) ===== */
+/* ===== MINIMALIST ORANGE SERIF SOCIAL FOOTER ===== */
 footer{
  background:#050505;color:#FBF7F1;border-top:1px solid rgba(251,247,241,.1);
  padding:38px 0;
 }
 .footbar{
  display:flex;align-items:center;justify-content:space-between;
- flex-wrap:wrap;gap:20px;padding-right:74px; /* keeps right edge clear of floating orange dot */
+ flex-wrap:wrap;gap:20px;padding-right:74px;
 }
-.foot-socials{
- display:flex;align-items:center;flex-wrap:wrap;gap:clamp(22px,4vw,42px);
-}
+.foot-socials{display:flex;align-items:center;flex-wrap:wrap;gap:clamp(22px,4vw,44px)}
 .foot-socials a{
- color:var(--or);font-size:.92rem;font-weight:500;letter-spacing:.04em;
- transition:opacity .2s,transform .2s;display:inline-block;
+ font-family:var(--serif);color:var(--or);font-size:1.12rem;font-weight:400;
+ letter-spacing:.02em;transition:opacity .2s,transform .2s;display:inline-block;
 }
 .foot-socials a:hover{opacity:.72;transform:translateY(-2px)}
-.foot-copy{
- color:var(--or);opacity:.85;font-size:.88rem;letter-spacing:.03em;
-}
+.foot-copy{font-family:var(--serif);color:var(--or);opacity:.88;font-size:1.05rem;letter-spacing:.02em}
 @media(max-width:640px){
  footer{padding:32px 0 96px}
  .footbar{padding-right:0}
@@ -292,14 +340,18 @@ h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(40px)}
 h2.rv.in{clip-path:inset(-25% -5% -25% -5%);transform:none}
 .card,.pillar,.stage,.manifesto{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(224,115,37,.22),transparent 70%)}
 .steps li{opacity:0;animation:up .6s forwards}
-.steps li:nth-child(2){animation-delay:.12s}.steps li:nth-child(3){animation-delay:.24s}.steps li:nth-child(4){animation-delay:.36s}.steps li:nth-child(5){animation-delay:.48s}
+.steps li:nth-child(2){animation-delay:.12s}.steps li:nth-child(3){animation-delay:.24s}.steps li:nth-child(4){animation-delay:.36s}
 
 /* ===== LIGHT/DARK SPLIT + SCROLL STORY ===== */
 section[data-theme]{background:var(--bg);color:var(--fg)}
 .sheet{border-top:0;border-radius:40px 40px 0 0;margin-top:-40px;position:relative;overflow:hidden}
-.bigrow{font:800 clamp(4.5rem,18vw,16rem)/.95 var(--head);white-space:nowrap;letter-spacing:-.04em;padding:0 0 24px;will-change:transform;color:var(--or)}
-.bigrow.out{color:transparent;-webkit-text-stroke:2px currentColor;-webkit-text-stroke-color:var(--fg)}
-.bigrow+.wrap{margin-top:30px}
+.bigrow{
+ font:800 clamp(4rem,16vw,14rem)/.95 var(--head);white-space:nowrap;
+ letter-spacing:-.04em;padding:0 0 24px;will-change:transform;color:var(--or);
+ display:inline-block;
+}
+.bigrow.out{color:transparent;-webkit-text-stroke:2px #0B0B0B}
+.bigrow+.wrap{margin-top:26px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w,.rv,.panel,.steps li{opacity:1;transform:none;clip-path:none}#load,#cur{display:none}.ul{stroke-dashoffset:0}}
 </style>
 </head>
@@ -309,7 +361,6 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 <header>
  <div class="wrap">
   <a class="logo" href="#top" aria-label="ipause home">
-   <!-- NEW LOGOS: dark mode shows "ipause black site.png", light mode shows "ipause white site.png" -->
    <img class="l-dark" src="ipause%20black%20site.png" alt="ipause">
    <img class="l-light" src="ipause%20white%20site.png" alt="ipause">
   </a>
@@ -317,15 +368,14 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
    <ul>
     <li><a href="#top" data-sec="top" class="active">Home</a></li>
     <li><a href="#about" data-sec="about">About</a></li>
-    <li><a href="#agency" data-sec="agency">Creative Agency</a></li>
-    <li><a href="#edutainment" data-sec="edutainment">Edutainment</a></li>
+    <li><a href="#agency" data-sec="agency">Creative Services</a></li>
+    <li><a href="#edutainment" data-sec="edutainment">Educational Services</a></li>
+    <li><a href="#store" data-sec="store">Store</a></li>
     <li><a href="#contact" data-sec="contact">Contact</a></li>
    </ul>
   </nav>
   <div class="right">
-   <button class="icon" id="theme" aria-label="Toggle dark or light mode">◐</button>
    <a class="btn fill" href="https://wa.me/201114850738" target="_blank" rel="noopener">Let’s Talk</a>
-   <button class="dot-trigger" id="dotNavBtn" aria-label="Open ipause dot navigation" aria-expanded="false"><span></span></button>
   </div>
  </div>
 </header>
@@ -334,8 +384,9 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 <aside class="dot-rail" id="dotRail" aria-label="Section dot navigation">
  <a href="#top" data-sec="top" class="active"><span class="dlbl">Home</span><span class="dpt"></span></a>
  <a href="#about" data-sec="about"><span class="dlbl">About</span><span class="dpt"></span></a>
- <a href="#agency" data-sec="agency"><span class="dlbl">Creative Agency</span><span class="dpt"></span></a>
- <a href="#edutainment" data-sec="edutainment"><span class="dlbl">Edutainment</span><span class="dpt"></span></a>
+ <a href="#agency" data-sec="agency"><span class="dlbl">Creative Services</span><span class="dpt"></span></a>
+ <a href="#edutainment" data-sec="edutainment"><span class="dlbl">Educational Services</span><span class="dpt"></span></a>
+ <a href="#store" data-sec="store"><span class="dlbl">Store</span><span class="dpt"></span></a>
  <a href="#contact" data-sec="contact"><span class="dlbl">Contact</span><span class="dpt"></span></a>
 </aside>
 
@@ -353,8 +404,9 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
    <ul class="dm-nav">
     <li><a href="#top" data-sec="top" class="active"><span class="dm-dot"></span>Home</a></li>
     <li><a href="#about" data-sec="about"><span class="dm-dot"></span>About ipause</a></li>
-    <li><a href="#agency" data-sec="agency"><span class="dm-dot"></span>Creative Agency</a></li>
-    <li><a href="#edutainment" data-sec="edutainment"><span class="dm-dot"></span>Edutainment</a></li>
+    <li><a href="#agency" data-sec="agency"><span class="dm-dot"></span>Creative Services</a></li>
+    <li><a href="#edutainment" data-sec="edutainment"><span class="dm-dot"></span>Educational Services</a></li>
+    <li><a href="#store" data-sec="store"><span class="dm-dot"></span>Store</a></li>
     <li><a href="#contact" data-sec="contact"><span class="dm-dot"></span>Contact</a></li>
    </ul>
   </div>
@@ -364,6 +416,7 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
     <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a>
     <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a>
     <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a>
+    <a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><span>↗</span></a>
     <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a>
    </div>
    <div class="dm-actions">
@@ -377,21 +430,21 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 
 <main>
 <section class="hero" id="top">
- <!-- COVER IMAGE: positioned high & prominent -->
  <div class="herobg" aria-hidden="true"><img src="website%20cover.png" alt=""></div>
  <div class="wrap">
-  <p class="eyebrow">Cairo, Egypt • Welcome to our Virtual City</p>
+  <p class="eyebrow">Welcome to our Virtual City</p>
   <h1 id="h1">we don’t just teach. we entertain, <em>educate,</em> empower.</h1>
-  <p class="lead">ipause is a creative agency and edutainment collective. We pair bold brand strategy for businesses with real, honest guidance for Egypt’s youth.</p>
+  <p class="lead">ipause is a creative agency and edutainment collective. We pair bold brand strategy for businesses with honest guidance and educational programs built for real growth.</p>
   <div class="ctas">
-   <a class="btn fill" href="#agency">Start a Brand Project</a>
+   <a class="btn fill" href="#agency">Explore Creative Services</a>
    <button class="btn" id="tour">Take a 20-Second Pause</button>
   </div>
   <!-- QUICK ACCESS STRIP (Linktree replacement) -->
   <div class="quick" id="quick">
-   <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery</a>
+   <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake</a>
    <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session!</a>
-   <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Educational Consulting Service</a>
+   <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Educational Consulting</a>
+   <a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener">Educational Brand Consultation</a>
    <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">© 2026 – Company Profile</a>
   </div>
  </div>
@@ -404,14 +457,14 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
    <div>
     <p class="eyebrow">Who are we?</p>
     <h2>Introducing <span class="accent">ipause</span></h2>
-    <div class="block"><h3>Who we are</h3><p>A Cairo-based hybrid creative agency (B2B) and edutainment collective (B2C), founded to bridge education and opportunity. Our philosophy: pause, think, learn, create, act.</p></div>
-    <div class="block"><h3>Our vision</h3><p>To be Egypt’s leading hub for youth-driven creativity, turning ideas into tangible success for our community and our clients.</p></div>
+    <div class="block"><h3>Who we are</h3><p>A hybrid creative agency and edutainment collective, founded to bridge education and opportunity. Our philosophy: pause, think, learn, create, act.</p></div>
+    <div class="block"><h3>Our vision</h3><p>To be a leading hub for youth-driven creativity, turning ideas into tangible success for our community and our clients.</p></div>
     <div class="block"><h3>Our mission</h3><p>To inspire and equip the next generation with creative and business skills, while delivering bold, impactful solutions for our clients.</p></div>
    </div>
    <div class="manifesto rv">
     <p class="eyebrow" style="margin:0">Our philosophy</p>
     <div class="bigquote">small steps everyday.<span>big change always.</span></div>
-    <p style="opacity:.8">pause. reflect. reset. grow. Whether we’re building a brand from scratch or guiding a student through uncertainty, meaningful action starts with stepping back.</p>
+    <p style="opacity:.8">pause. reflect. reset. grow. Whether we’re building a brand from scratch or guiding someone through uncertainty, meaningful action starts with stepping back.</p>
     <div class="journey" aria-label="ipause process philosophy">
      <span>Pause</span><span>→ Think</span><span>→ Learn</span><span>→ Create</span><span>→ Act</span>
     </div>
@@ -426,34 +479,32 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
  </div>
 </section>
 
+<!-- ===== CREATIVE SERVICES (2 SERVICES: BRAND IDENTITY & MARKETING) ===== -->
 <section id="agency" class="sheet" data-theme="dark">
- <div class="bigrow" data-x="-1" style="margin-top:20px">creative agency</div>
+ <div class="bigrow" data-x="-1" style="margin-top:16px">creative services</div>
  <div class="wrap">
-  <p class="eyebrow">Creative agency • for businesses</p>
+  <p class="eyebrow">Creative services • for brands & businesses</p>
   <h2>Strategy first. <span class="accent">Then</span> design.</h2>
-  <p class="lead">We start with market research, marketing strategy and creative direction, so what we make is never just execution.</p>
+  <p class="lead">We start with market research, marketing strategy, and creative direction, so what we make is never just execution.</p>
   <div class="tabs" role="tablist">
-   <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Visual Identity & Branding<small>01</small></button>
-   <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Project Management<small>02</small></button>
-   <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Creative Marketing<small>03</small></button>
+   <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Brand Identity<small>01</small></button>
+   <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Marketing<small>02</small></button>
   </div>
   <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
-   <h3>Visual Identity & Branding</h3><p class="lead">Logo design, brand identity kits and visual assets for startups and established businesses.</p>
+   <h3>Brand Identity</h3>
+   <p class="lead">Logo design, brand identity kits, and cohesive visual assets built on research and clear direction for startups and established businesses.</p>
    <ol class="steps"><li>Concept & Research</li><li>Create Strategy</li><li>Design & Implementation</li><li>Delivery & Support</li></ol>
   </div>
   <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
-   <h3>Project Management</h3><p class="lead">End-to-end planning and execution for events, campaigns and creative projects.</p>
-   <ol class="steps"><li>Intake</li><li>Kickoff</li><li>Production</li><li>Review</li><li>Delivery</li></ol>
-  </div>
-  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
-   <h3>Creative Marketing</h3><p class="lead">Social media campaigns and digital strategy tailored to amplify your brand’s presence.</p>
+   <h3>Marketing</h3>
+   <p class="lead">Creative marketing, social media campaigns, and research-backed digital strategy tailored to amplify your brand’s presence.</p>
    <ol class="steps"><li>Intake & Research</li><li>Analysis & Workshop</li><li>Strategy Creation</li><li>Delivery & Support</li></ol>
   </div>
-  <h3 style="margin-top:40px">Our standard deliverables</h3>
-  <div class="cards">
-   <div class="card"><h3>Intake</h3><p>Discovery of goals, audience, competitors and challenges.</p></div>
-   <div class="card"><h3>Documents</h3><p>Plan, presentations, roadmap and creative guidelines.</p></div>
-   <div class="card"><h3>Digital Assets</h3><p>Templates, designs, content calendars and brand files.</p></div>
+  <p class="eyebrow" style="margin-top:40px">Our standard deliverables</p>
+  <div class="cards" style="margin-top:14px">
+   <div class="card"><h3>Intake</h3><p>Discovery of goals, audience, competitors, and challenges.</p></div>
+   <div class="card"><h3>Documents</h3><p>Plan, presentations, roadmap, and creative guidelines.</p></div>
+   <div class="card"><h3>Digital Assets</h3><p>Templates, designs, content calendars, and brand files.</p></div>
    <div class="card"><h3>Follow Up</h3><p>Day-to-day performance tracking and optimization support.</p></div>
   </div>
   <div class="ctas" style="margin-bottom:0">
@@ -463,17 +514,21 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
  </div>
 </section>
 
-<section id="edutainment" class="edu sheet" data-theme="light">
- <div class="bigrow out" data-x="1" style="margin-top:20px">edutainment</div>
+<!-- ===== EDUCATIONAL SERVICES (#F4F4F4 BACKGROUND) ===== -->
+<section id="edutainment" class="sheet">
+ <div class="bigrow out" data-x="1" style="margin-top:16px">educational services</div>
  <div class="wrap">
-  <p class="eyebrow">Edutainment collective • for students & youth</p>
+  <p class="eyebrow">Educational services • for youth & brands</p>
   <h2>Clarity for what’s <span class="accent">next</span></h2>
-  <p class="lead">Mindset-building programs, workshops and honest 1-on-1 guidance for Egyptian youth facing academic, skill and career uncertainty.</p>
+  <p class="lead">Honest 1-on-1 guidance for young people navigating academic and career uncertainty, alongside bespoke educational program design for brands.</p>
+
+  <!-- 01. Private Educational Consulting -->
   <div class="feature">
+   <p class="eyebrow" style="margin-bottom:8px">01 • For students & youth</p>
    <h3 style="font-size:clamp(1.5rem,3.5vw,2.4rem)">Educational Consulting</h3>
-   <p class="lead" style="margin-top:10px">This goes beyond choosing a university major. We cover specialization tracks, skills to build, self-doubt and alternative paths.</p>
+   <p class="lead" style="margin-top:10px">This goes beyond choosing a university major. We cover specialization tracks, skills to build, self-doubt, and alternative paths.</p>
    <div class="stages">
-    <div class="stage"><h3>Session 1</h3><p>Initial Exploration of your current situation, interests, goals and challenges.</p></div>
+    <div class="stage"><h3>Session 1</h3><p>Initial Exploration of your current situation, interests, goals, and challenges.</p></div>
     <div class="stage"><h3>Between sessions</h3><p><b>Client Reflection Guidance</b> (1-week reflection PDF) and a <b>Personalized Plan</b>:</p><ol><li>Where are we now?</li><li>Our Goal.</li><li>Exploration plan.</li><li>Actions.</li></ol></div>
     <div class="stage"><h3>Sessions 2–5</h3><p>Flexible follow-ups with ongoing WhatsApp and email support.</p></div>
    </div>
@@ -482,12 +537,45 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
     <a class="btn" href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Explore Educational Consulting Service</a>
    </div>
   </div>
-  <h3>Programs & what’s brewing next</h3>
+
+  <!-- 02. Educational Brand Consultation -->
+  <div class="feature brand-edu">
+   <div class="brand-edu-grid">
+    <div>
+     <p class="eyebrow" style="margin-bottom:8px">02 • For brands & organizations</p>
+     <h3 style="font-size:clamp(1.5rem,3.5vw,2.3rem)">Educational Brand Consultation</h3>
+     <p class="lead" style="margin:12px 0 0">We help brands design engaging, structured educational programs from the ground up — turning expertise into memorable learning experiences that connect with your audience.</p>
+     <div class="edu-pills">
+      <span>Courses & Curricula</span>
+      <span>Interactive Workshops</span>
+      <span>Learning Experiences</span>
+      <span>Edutainment Strategy</span>
+     </div>
+    </div>
+    <div style="display:flex;justify-content:flex-start">
+     <a class="btn fill" href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener">Educational Brand Consultation →</a>
+    </div>
+   </div>
+  </div>
+
+  <p class="eyebrow" style="margin-top:38px;margin-bottom:8px">Programs & upcoming</p>
   <div class="tags">
    <span class="tag on">Skill-Building Workshops & Youth Programs <i>Active</i></span>
-   <span class="tag">Practical Marketing Course (3-module Egypt program) <i>Coming soon</i></span>
-   <span class="tag">Interactive Youth Card Game: Interests, Character, Psychological Effects <i>Coming soon</i></span>
-   <span class="tag">ipause Digital Academy <i>Coming soon</i></span>
+   <span class="tag">Practical Marketing Course (3-module program) <i>Coming soon</i></span>
+  </div>
+ </div>
+</section>
+
+<!-- ===== STORE SECTION (COMING SOON) ===== -->
+<section id="store" class="sheet">
+ <div class="store-glow" aria-hidden="true"></div>
+ <div class="store-ring" aria-hidden="true"></div>
+ <div class="wrap store-inner">
+  <p class="eyebrow" style="margin:0;color:var(--or)">Store</p>
+  <div class="store-soon" aria-label="Coming soon">
+   <span class="ch" style="--i:0">c</span><span class="ch" style="--i:1">o</span><span class="ch" style="--i:2">m</span><span class="ch" style="--i:3">i</span><span class="ch" style="--i:4">n</span><span class="ch" style="--i:5">g</span>
+   <span class="sp"></span>
+   <span class="ch" style="--i:6">s</span><span class="ch" style="--i:7">o</span><span class="ch" style="--i:8">o</span><span class="ch" style="--i:9">n</span><span class="sdot" aria-hidden="true"></span>
   </div>
  </div>
 </section>
@@ -495,12 +583,12 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 <section id="contact" class="sheet" data-theme="dark">
  <div class="wrap split">
   <div>
+   <p class="eyebrow">Contact</p>
    <h2>Got any thoughts? <span class="accent">Feel free to stop by</span></h2>
    <div class="toggle" role="group" aria-label="Who are you?">
     <button type="button" aria-pressed="true" data-t="Brand / Business">Brand / Business</button>
     <button type="button" aria-pressed="false" data-t="Student / Youth">Student / Youth</button>
    </div>
-   <!-- Sends to WhatsApp with pre-filled text; no backend needed -->
    <form id="form">
     <input name="n" placeholder="Your name" required aria-label="Your name">
     <textarea name="m" rows="4" placeholder="What’s on your mind?" required aria-label="Message"></textarea>
@@ -508,16 +596,17 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
    </form>
   </div>
   <div>
-   <h3>Direct</h3>
-   <ul class="links">
+   <p class="eyebrow" style="margin-bottom:6px">Direct</p>
+   <ul class="links" style="margin-top:0">
     <li><a href="mailto:ipause.co@icloud.com"><span>ipause.co@icloud.com</span><span>↗</span></a></li>
     <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp: +20 111 485 0738</span><span>↗</span></a></li>
    </ul>
-   <h3 style="margin-top:32px">Quick forms & profile</h3>
-   <ul class="links">
+   <p class="eyebrow" style="margin-top:32px;margin-bottom:6px">Quick forms & profile</p>
+   <ul class="links" style="margin-top:0">
     <li><a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a></li>
     <li><a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a></li>
     <li><a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a></li>
+    <li><a href="https://tally.so/r/J1OzlK" target="_blank" rel="noopener"><span>Educational Brand Consultation</span><span>↗</span></a></li>
     <li><a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a></li>
    </ul>
   </div>
@@ -525,7 +614,7 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 </section>
 </main>
 
-<!-- MINIMALIST ORANGE SOCIAL FOOTER -->
+<!-- MINIMALIST ORANGE SERIF SOCIAL FOOTER -->
 <footer>
  <div class="wrap footbar">
   <div class="foot-socials" aria-label="Social media accounts">
@@ -543,30 +632,27 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 
-// Theme toggle (swaps ipause black site.png / ipause white site.png via CSS)
+// Theme toggle (available inside the bottom-right orange dot menu)
 function toggleTheme(){
  const r=document.documentElement;
  r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
 }
-$('#theme').onclick=toggleTheme;
 $('#dmTheme').onclick=toggleTheme;
 
-// Orange Dot Main Navigation System
-const dotMenu=$('#dotMenu'),dotOrb=$('#dotOrb'),dotNavBtn=$('#dotNavBtn');
+// Orange Dot Main Navigation System (Bottom-Right Orb + Overlay)
+const dotMenu=$('#dotMenu'),dotOrb=$('#dotOrb');
 function setDotMenu(open){
  dotMenu.classList.toggle('open',open);
  dotOrb.classList.toggle('open',open);
  dotMenu.setAttribute('aria-hidden',!open);
  dotOrb.setAttribute('aria-expanded',open);
- dotNavBtn.setAttribute('aria-expanded',open);
 }
 dotOrb.onclick=()=>setDotMenu(!dotMenu.classList.contains('open'));
-dotNavBtn.onclick=()=>setDotMenu(!dotMenu.classList.contains('open'));
 dotMenu.onclick=e=>{if(e.target===dotMenu)setDotMenu(false)};
 $$('#dotMenu a').forEach(a=>a.onclick=()=>setDotMenu(false));
 
 // Active section sync across Header, Orange Dot Rail, and Orange Dot Overlay
-const secIds=['top','about','agency','edutainment','contact'];
+const secIds=['top','about','agency','edutainment','store','contact'];
 const secEls=secIds.map(id=>$('#'+id)).filter(Boolean);
 function syncActiveSection(){
  const mid=scrollY+innerHeight*0.38;
@@ -585,7 +671,7 @@ $('#h1 em').insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 200 12"
 // marquee
 $('#mq').innerHTML=('<span>pause…</span><span>rethink…</span><span>resume…</span>').repeat(8);
 
-// tabs
+// tabs (Creative Services: Brand Identity & Marketing)
 const tabs=$$('.tab');
 tabs.forEach((t,i)=>t.onclick=()=>tabs.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);$('#p'+j).hidden=i!==j}));
 
@@ -632,13 +718,23 @@ if(!rm){
  $$('.btn,.quick a,#dotOrb').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.22+'px '+(e.clientY-r.top-r.height/2)*.35+'px'});b.addEventListener('pointerleave',()=>b.style.translate='')});
 }
 
-// ===== scroll story: counter-moving type, hero fade =====
+// ===== scroll story: faster full-width horizontal title sweep + hero fade =====
 if(!rm){
  const xs=$$('[data-x]'),h1=$('#h1'),c=(v,a,b)=>Math.max(a,Math.min(b,v));
  (function sc(){
-  xs.forEach(x=>{const r=x.parentNode.getBoundingClientRect();x.style.transform='translateX('+(-(r.top-innerHeight*.5)*.35*(+x.dataset.x))+'px)'});
-  h1.style.transform='translateY('+scrollY*.22+'px)';h1.style.opacity=c(1-scrollY/(innerHeight*.9),0,1);
-  requestAnimationFrame(sc)})();
+  xs.forEach(x=>{
+   const r=x.parentNode.getBoundingClientRect();
+   const dir=+x.dataset.x;
+   const p=c((innerHeight - r.top)/(innerHeight*1.05),0,1);
+   const overflow=Math.max(x.scrollWidth - innerWidth + 80, innerWidth*0.42);
+   const start=dir<0 ? innerWidth*0.18 : -overflow;
+   const end=dir<0 ? -overflow : innerWidth*0.14;
+   x.style.transform='translateX('+(start + (end - start)*p)+'px)';
+  });
+  h1.style.transform='translateY('+scrollY*.22+'px)';
+  h1.style.opacity=c(1-scrollY/(innerHeight*.9),0,1);
+  requestAnimationFrame(sc);
+ })();
 }
 </script>
 </body>
