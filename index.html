@@ -7,14 +7,10 @@
 <meta name="description" content="ipause is a Cairo creative agency and edutainment collective bridging bold brand strategy with youth empowerment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Live-preview fallbacks: Syne (headings), Caveat (hand-drawn accent), Poppins (body) -->
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<!-- 2-Font System: Bricolage Grotesque (headings & accents) + Poppins (body) -->
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* ===== CUSTOM FONTS: uncomment once font files are uploaded =====
-@font-face{font-family:'Agrandir Grand';src:url('AgrandirGrand.woff2') format('woff2');font-weight:700;font-display:swap}
-@font-face{font-family:'Butterfly';src:url('Butterfly.woff2') format('woff2');font-display:swap}
-*/
-:root{--or:#E07325;--head:'Agrandir Grand','Syne',sans-serif;--hand:'Butterfly','Caveat',cursive;--body:'Poppins',sans-serif;--nav:68px}
+:root{--or:#E07325;--head:'Bricolage Grotesque',sans-serif;--body:'Poppins',sans-serif;--nav:68px}
 [data-theme=dark]{--bg:#0B0B0B;--fg:#FBF7F1;--line:rgba(251,247,241,.16);--soft:rgba(251,247,241,.06)}
 [data-theme=light]{--bg:#FBF7F1;--fg:#0B0B0B;--line:rgba(11,11,11,.18);--soft:rgba(11,11,11,.05)}
 *{box-sizing:border-box;margin:0}
@@ -29,7 +25,7 @@ section{padding:96px 0 132px;border-top:1px solid var(--line)}
 h1,h2,h3{font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
 h2{font-size:clamp(2rem,5.5vw,4rem);margin-bottom:22px}
 h3{font-size:1.25rem}
-.hand{font-family:var(--hand);color:var(--or);font-size:1.5em;font-weight:700}
+.accent{color:var(--or)}
 .eyebrow{font-size:.85rem;opacity:.75;margin-bottom:18px}
 .lead{max-width:62ch;opacity:.85;margin-bottom:30px}
 .btn{display:inline-block;padding:13px 24px;border-radius:99px;border:1.5px solid var(--or);font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;background:none;color:var(--fg);font-family:var(--body)}
@@ -63,8 +59,8 @@ nav a{font-size:.92rem;font-weight:500}nav a:hover{color:var(--or)}
 .hero h1 em{font-style:normal;color:var(--or);position:relative;display:inline-block}
 @keyframes up{to{opacity:1;transform:none}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
-.quick{display:flex;flex-wrap:wrap;gap:10px;padding:18px 0;border-top:1px dashed var(--line)}
-.quick a{flex:1 1 230px;text-align:center;padding:14px 18px;border:1.5px solid var(--or);border-radius:99px;font-weight:500;font-size:.92rem;transition:.25s}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:18px 0;border-top:1px dashed var(--line)}
+.quick a{display:flex;align-items:center;justify-content:center;text-align:center;padding:14px 18px;border:1.5px solid var(--or);border-radius:99px;font-weight:500;font-size:.9rem;transition:.25s}
 .quick a:hover{background:var(--or);color:#0B0B0B}
 /* marquee */
 .marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-bottom:60px;background:var(--soft)}
@@ -196,11 +192,12 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
    <a class="btn fill" href="#agency">Start a Brand Project</a>
    <button class="btn" id="tour">Take a 20-Second Pause</button>
   </div>
-  <!-- QUICK ACCESS STRIP (Linktree replacement): replace the [INSERT_...] placeholders with your real URLs -->
+  <!-- QUICK ACCESS STRIP (Linktree replacement) -->
   <div class="quick" id="quick">
-   <a href="[INSERT_BRAND_INTAKE_URL]" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery</a>
-   <a href="[INSERT_FREE_SESSION_URL]" target="_blank" rel="noopener">Book Your FREE Session!</a>
-   <a href="[INSERT_COMPANY_PROFILE_PDF_URL]" target="_blank" rel="noopener">© 2026 – Company Profile</a>
+   <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery</a>
+   <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session!</a>
+   <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Educational Consulting Service</a>
+   <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">© 2026 – Company Profile</a>
   </div>
  </div>
 </section>
@@ -211,7 +208,7 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
   <div class="split">
    <div>
     <p class="eyebrow">Who are we?</p>
-    <h2>Introducing <span class="hand">ipause</span></h2>
+    <h2>Introducing <span class="accent">ipause</span></h2>
     <div class="block"><h3>Who we are</h3><p>A Cairo-based hybrid creative agency (B2B) and edutainment collective (B2C), founded to bridge education and opportunity. Our philosophy: pause, think, learn, create, act.</p></div>
     <div class="block"><h3>Our vision</h3><p>To be Egypt’s leading hub for youth-driven creativity, turning ideas into tangible success for our community and our clients.</p></div>
     <div class="block"><h3>Our mission</h3><p>To inspire and equip the next generation with creative and business skills, while delivering bold, impactful solutions for our clients.</p></div>
@@ -238,7 +235,7 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
  <div class="bigrow" data-x="-1" style="margin-top:20px">creative agency</div>
  <div class="wrap">
   <p class="eyebrow">Creative agency • for businesses</p>
-  <h2>Strategy first. <span class="hand">Then</span> design.</h2>
+  <h2>Strategy first. <span class="accent">Then</span> design.</h2>
   <p class="lead">We start with market research, marketing strategy and creative direction, so what we make is never just execution.</p>
   <div class="tabs" role="tablist">
    <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Visual Identity & Branding<small>01</small></button>
@@ -265,8 +262,8 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
    <div class="card"><h3>Follow Up</h3><p>Day-to-day performance tracking and optimization support.</p></div>
   </div>
   <div class="ctas" style="margin-bottom:0">
-   <a class="btn fill" href="[INSERT_BRAND_INTAKE_URL]" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery →</a>
-   <a class="btn" href="[INSERT_COMPANY_PROFILE_PDF_URL]" target="_blank" rel="noopener">View © 2026 Company Profile</a>
+   <a class="btn fill" href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery →</a>
+   <a class="btn" href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">View © 2026 Company Profile</a>
   </div>
  </div>
 </section>
@@ -275,7 +272,7 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
  <div class="bigrow out" data-x="1" style="margin-top:20px">edutainment</div>
  <div class="wrap">
   <p class="eyebrow">Edutainment collective • for students & youth</p>
-  <h2>Clarity for what’s <span class="hand">next</span></h2>
+  <h2>Clarity for what’s <span class="accent">next</span></h2>
   <p class="lead">Mindset-building programs, workshops and honest 1-on-1 guidance for Egyptian youth facing academic, skill and career uncertainty.</p>
   <div class="feature">
    <h3 style="font-size:clamp(1.5rem,3.5vw,2.4rem)">Educational Consulting</h3>
@@ -286,8 +283,8 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
     <div class="stage"><h3>Sessions 2–5</h3><p>Flexible follow-ups with ongoing WhatsApp and email support.</p></div>
    </div>
    <div class="ctas" style="margin:0">
-    <a class="btn fill" href="[INSERT_FREE_SESSION_URL]" target="_blank" rel="noopener">Book Your FREE Session! →</a>
-    <a class="btn" href="[INSERT_EDU_CONSULTING_URL]" target="_blank" rel="noopener">Explore Educational Consulting Service</a>
+    <a class="btn fill" href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session! →</a>
+    <a class="btn" href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Explore Educational Consulting Service</a>
    </div>
   </div>
   <h3>Programs & what’s brewing next</h3>
@@ -303,7 +300,7 @@ section[data-theme],footer[data-theme]{background:var(--bg);color:var(--fg)}
 <section id="contact" class="sheet" data-theme="dark">
  <div class="wrap split">
   <div>
-   <h2>Got any thoughts? <span class="hand">Feel free to stop by</span></h2>
+   <h2>Got any thoughts? <span class="accent">Feel free to stop by</span></h2>
    <div class="toggle" role="group" aria-label="Who are you?">
     <button type="button" aria-pressed="true" data-t="Brand / Business">Brand / Business</button>
     <button type="button" aria-pressed="false" data-t="Student / Youth">Student / Youth</button>
