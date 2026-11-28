@@ -3,1016 +3,643 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ipause · creative agency & edutainment collective, Cairo</title>
-<meta name="description" content="ipause is a Cairo-based creative agency and edutainment collective bridging bold brand strategy with youth empowerment.">
+<title>ipause — creative agency & edutainment collective, Cairo</title>
+<meta name="description" content="ipause is a Cairo creative agency and edutainment collective bridging bold brand strategy with youth empowerment.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Strict 2-Font System: Bricolage Grotesque + Poppins -->
+<!-- 2-Font System: Bricolage Grotesque (headings & accents) + Poppins (body) -->
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --or:#E07325;
-  --head:'Bricolage Grotesque',sans-serif;
-  --body:'Poppins',sans-serif;
-  --bar:54px;
-}
-[data-theme=dark]{
-  --bg:#0B0B0B;
-  --bg2:#141414;
-  --fg:#FBF7F1;
-  --muted:rgba(251,247,241,.58);
-  --line:rgba(251,247,241,.16);
-  --soft:rgba(251,247,241,.05);
-}
-[data-theme=light]{
-  --bg:#FBF7F1;
-  --bg2:#F1EBE1;
-  --fg:#0B0B0B;
-  --muted:rgba(11,11,11,.58);
-  --line:rgba(11,11,11,.16);
-  --soft:rgba(11,11,11,.045);
-}
+:root{--or:#E07325;--head:'Bricolage Grotesque',sans-serif;--body:'Poppins',sans-serif;--nav:68px}
+[data-theme=dark]{--bg:#0B0B0B;--fg:#FBF7F1;--line:rgba(251,247,241,.16);--soft:rgba(251,247,241,.06)}
+[data-theme=light]{--bg:#FBF7F1;--fg:#0B0B0B;--line:rgba(11,11,11,.18);--soft:rgba(11,11,11,.05)}
 *{box-sizing:border-box;margin:0}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
-body{background:var(--bg);color:var(--fg);font:400 15px/1.6 var(--body);transition:background .35s,color .35s;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.65 var(--body);transition:background .4s,color .4s;overflow-x:hidden}
+/* paper grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--or);outline-offset:2px}
-.wrap{max-width:1360px;margin:0 auto;padding:0 20px}
-.sq{display:inline-block;width:8px;height:8px;background:var(--or);margin-right:7px;vertical-align:middle}
-.mono{font-variant-numeric:tabular-nums;font-size:.82rem;letter-spacing:.02em;color:var(--muted)}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}
+section{padding:96px 0 132px;border-top:1px solid var(--line)}
+h1,h2,h3{font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2rem,5.5vw,4rem);margin-bottom:22px}
+h3{font-size:1.25rem}
 .accent{color:var(--or)}
-/* Enlarged punctuation accent (nod to Blunt's Pause system) */
-.dot{color:var(--or);font-weight:800;display:inline-block;transform:scale(1.18);transform-origin:left bottom}
+.eyebrow{font-size:.85rem;opacity:.82;margin-bottom:18px}
+.lead{max-width:62ch;opacity:.88;margin-bottom:30px}
+.btn{display:inline-block;padding:13px 24px;border-radius:99px;border:1.5px solid var(--or);font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;background:none;color:var(--fg);font-family:var(--body)}
+.btn:hover{background:var(--or);color:#0B0B0B;transform:translateY(-2px)}
+.btn.fill{background:var(--or);color:#0B0B0B}
+.btn.fill:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
 
-/* ===== STUDIO BLUNT UTILITY TOP BAR ===== */
-header{
-  position:sticky;top:0;z-index:60;min-height:var(--bar);
-  background:color-mix(in srgb,var(--bg) 90%,transparent);
-  backdrop-filter:blur(12px);border-bottom:1px solid var(--line);
-}
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  gap:14px;min-height:var(--bar);flex-wrap:wrap;padding:8px 0;
-}
-.tb-left,.tb-mid,.tb-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+/* ===== HEADER & TOP ORANGE-DOT INDICATORS ===== */
+header{position:sticky;top:0;z-index:50;height:var(--nav);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:100%;gap:14px}
 .logo{display:flex;align-items:center}
-.logo img{height:24px;width:auto;display:block}
+.logo img{height:34px;width:auto;display:block;transition:opacity .4s}
+/* NEW LOGOS: dark mode = "ipause black site.png", light mode = "ipause white site.png" (swap filenames below if reversed) */
 [data-theme=dark] .logo .l-light,[data-theme=light] .logo .l-dark{display:none}
-.tb-div{width:1px;height:14px;background:var(--line)}
-.nav-link{font-size:.84rem;font-weight:500;color:var(--muted);transition:color .2s}
-.nav-link:hover,.nav-link.active{color:var(--fg)}
-.view-group{display:inline-flex;align-items:center;gap:4px;font-size:.84rem}
-.view-group span{color:var(--muted);margin-right:4px}
-.vbtn{
-  padding:3px 9px;border-radius:4px;font-size:.82rem;font-weight:500;
-  color:var(--muted);border:1px solid transparent;transition:.2s;
-}
-.vbtn:hover{color:var(--fg)}
-.vbtn.on{background:var(--or);color:#0B0B0B;font-weight:600}
-.theme-btn{
-  padding:4px 10px;border:1px solid var(--line);border-radius:4px;
-  font-size:.82rem;transition:.2s;
-}
-.theme-btn:hover{border-color:var(--or);color:var(--or)}
-.talk-pill{
-  padding:5px 12px;border-radius:4px;background:var(--fg);color:var(--bg);
-  font-size:.82rem;font-weight:600;transition:.2s;
-}
-.talk-pill:hover{background:var(--or);color:#0B0B0B}
-
-/* ===== INTRO / HERO (BLUNT EDITORIAL SPLIT) ===== */
-.hero{padding:48px 0 42px;border-bottom:1px solid var(--line)}
-.hero-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:36px;align-items:end}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:24px}}
-.kicker{font-size:.82rem;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;flex-wrap:wrap;gap:10px}
-.hero h1{
-  font-family:var(--head);font-weight:800;
-  font-size:clamp(2.4rem,6.4vw,5.6rem);line-height:.96;letter-spacing:-.035em;
-  margin-bottom:22px;
-}
-.hero-sub{max-width:58ch;color:var(--muted);font-size:.98rem;margin-bottom:24px}
-.hero-sub strong{color:var(--fg);font-weight:600}
-.hero-art-box{
-  border:1px solid var(--line);border-radius:10px;background:var(--soft);
-  padding:16px;position:relative;overflow:hidden;min-height:240px;
-  display:flex;flex-direction:column;justify-content:space-between;
-}
-.hero-art-box img{
-  width:100%;max-height:250px;object-fit:contain;display:block;margin:6px auto;
-  transition:transform .5s cubic-bezier(.2,.8,.2,1);
-}
-.hero-art-box:hover img{transform:scale(1.04) rotate(-1.5deg)}
-.plate-meta{display:flex;justify-content:space-between;font-size:.76rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
-
-/* ===== LINKTREE REPLACEMENT BAR (QUICK INDEX) ===== */
-.quick-bar{
-  margin-top:32px;display:grid;grid-template-columns:repeat(4,1fr);
-  border:1px solid var(--line);border-radius:8px;overflow:hidden;
-}
-@media(max-width:900px){.quick-bar{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.quick-bar{grid-template-columns:1fr}}
-.qitem{
-  padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);
-  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
-  background:var(--bg);transition:background .2s,color .2s;
-}
-.qitem:hover{background:var(--or);color:#0B0B0B}
-.qitem:hover .qmeta{color:#0B0B0B;opacity:.8}
-.qmeta{font-size:.74rem;color:var(--muted);display:flex;justify-content:space-between}
-.qtitle{font-family:var(--head);font-weight:700;font-size:.98rem;line-height:1.15}
-
-/* ===== INDEX SECTION (LIST / GRID / 3D) ===== */
-.section{padding:64px 0;border-bottom:1px solid var(--line)}
-.sec-head{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:20px;flex-wrap:wrap;margin-bottom:28px;
-}
-.sec-head h2{font-family:var(--head);font-weight:800;font-size:clamp(1.8rem,4vw,3.1rem);line-height:1;letter-spacing:-.03em}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.fbtn{
-  padding:6px 12px;border:1px solid var(--line);border-radius:4px;
-  font-size:.82rem;color:var(--muted);transition:.2s;
-}
-.fbtn:hover{border-color:var(--fg);color:var(--fg)}
-.fbtn.on{background:var(--fg);color:var(--bg);border-color:var(--fg);font-weight:600}
-
-/* --- LIST VIEW (Studio Blunt horizontal archive rows) --- */
-.index-list{border-top:1px solid var(--line)}
-.row{border-bottom:1px solid var(--line)}
-.row-head{
-  width:100%;display:grid;grid-template-columns:56px 1.6fr 1fr 140px 36px;
-  align-items:center;gap:14px;padding:18px 8px;text-align:left;
-  transition:background .2s,padding-left .2s;
-}
-.row-head:hover{background:var(--soft);padding-left:16px}
-.row-num{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--muted)}
-.row-title{font-family:var(--head);font-weight:700;font-size:clamp(1.1rem,2vw,1.5rem);letter-spacing:-.02em}
-.row-cat{font-size:.82rem;color:var(--muted)}
-.row-status{font-size:.78rem;display:flex;align-items:center;color:var(--muted)}
-.row-plus{text-align:right;font-family:var(--head);font-size:1.3rem;color:var(--or);transition:transform .25s}
-.row.open .row-plus{transform:rotate(45deg)}
-.row-body{
-  display:none;padding:0 16px 26px 70px;
-  animation:fade .3s ease;
-}
-.row.open .row-body{display:block}
-@media(max-width:780px){
-  .row-head{grid-template-columns:36px 1fr 28px}
-  .row-cat,.row-status{display:none}
-  .row-body{padding:0 12px 22px 12px}
-}
-@keyframes fade{from{opacity:0;transform:translateY(-6px)}}
-
-/* Detail internals shared by List & Drawer */
-.d-summary{max-width:65ch;color:var(--muted);margin-bottom:18px}
-.step-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin:16px 0 22px}
-.step-box{padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--bg2)}
-.step-box small{display:block;color:var(--or);font-weight:700;font-size:.74rem;margin-bottom:4px;font-family:var(--head)}
-.step-box b{display:block;font-size:.9rem;margin-bottom:4px}
-.step-box p,.step-box li{font-size:.82rem;color:var(--muted)}
-.step-box ol{padding-left:16px;margin-top:4px}
-.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
-.cta{
-  display:inline-flex;align-items:center;gap:8px;padding:10px 16px;
-  border-radius:4px;border:1px solid var(--or);font-size:.85rem;font-weight:600;
-  transition:.2s;
-}
-.cta.solid{background:var(--or);color:#0B0B0B}
-.cta.solid:hover{background:var(--fg);border-color:var(--fg);color:var(--bg)}
-.cta:not(.solid):hover{background:var(--or);color:#0B0B0B}
-
-/* --- GRID VIEW --- */
-.index-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.gcard{
-  border:1px solid var(--line);border-radius:10px;padding:22px;background:var(--bg2);
-  display:flex;flex-direction:column;justify-content:space-between;min-height:250px;
-  text-align:left;transition:border-color .25s,transform .25s;position:relative;overflow:hidden;
-}
-.gcard:hover{border-color:var(--or);transform:translateY(-4px)}
-.gcard-top{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--muted);margin-bottom:18px}
-.gcard h3{font-family:var(--head);font-weight:800;font-size:1.55rem;line-height:1.05;margin-bottom:10px;letter-spacing:-.02em}
-.gcard p{font-size:.86rem;color:var(--muted);margin-bottom:18px}
-.gcard-foot{display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid var(--line);font-size:.8rem;font-weight:600}
-.gcard-foot span:last-child{color:var(--or)}
-
-/* --- 3D STAGE VIEW (Lightweight CSS 3D Deck) --- */
-.stage3d-wrap{display:flex;flex-direction:column;align-items:center;gap:22px;padding:24px 0}
-.stage3d{
-  position:relative;width:100%;max-width:760px;height:390px;
-  perspective:1200px;display:grid;place-items:center;
-}
-.card3d{
-  position:absolute;width:min(90%,480px);min-height:330px;padding:28px;
-  border:1.5px solid var(--line);border-radius:14px;background:var(--bg2);
-  box-shadow:0 24px 60px rgba(0,0,0,.35);
-  display:flex;flex-direction:column;justify-content:space-between;
-  transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,border-color .3s;
-  cursor:pointer;
-}
-.card3d.active{border-color:var(--or);z-index:10}
-.card3d h3{font-family:var(--head);font-weight:800;font-size:clamp(1.4rem,3vw,2rem);line-height:1.02;margin:10px 0}
-.card3d p{font-size:.88rem;color:var(--muted)}
-.controls3d{display:flex;align-items:center;gap:12px}
-.controls3d button{padding:8px 16px;border:1px solid var(--line);border-radius:4px;font-size:.84rem;font-weight:600}
-.controls3d button:hover{border-color:var(--or);color:var(--or)}
-
-/* ===== ABOUT & WHY US ===== */
-.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:36px}
-@media(max-width:860px){.about-grid{grid-template-columns:1fr}}
-.manifesto-big{font-family:var(--head);font-weight:800;font-size:clamp(1.7rem,3.6vw,2.8rem);line-height:1.05;letter-spacing:-.025em;margin-bottom:20px}
-.meta-list{border-top:1px solid var(--line)}
-.meta-item{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:16px}
-@media(max-width:520px){.meta-item{grid-template-columns:1fr;gap:4px}}
-.meta-item b{font-size:.82rem;color:var(--or);text-transform:uppercase;letter-spacing:.05em}
-.pillars3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
-@media(max-width:780px){.pillars3{grid-template-columns:1fr}}
-.pbox{border:1px solid var(--line);border-radius:8px;padding:20px;background:var(--bg2)}
-.pbox h3{font-family:var(--head);font-size:1.15rem;margin-bottom:6px}
-.pbox p{font-size:.86rem;color:var(--muted)}
-.journey-strip{
-  margin-top:26px;padding:14px 18px;border:1px dashed var(--or);border-radius:8px;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-  font-family:var(--head);font-weight:700;font-size:.95rem;
+nav ul{display:flex;gap:28px;list-style:none;padding:0}
+nav a{font-size:.92rem;font-weight:500;position:relative;padding:6px 0;transition:color .2s}
+nav a::before{content:"";position:absolute;left:50%;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--or);transform:translateX(-50%) scale(0);transition:transform .25s cubic-bezier(.2,.9,.3,1.2)}
+nav a:hover,nav a.active{color:var(--or)}
+nav a.active::before,nav a:hover::before{transform:translateX(-50%) scale(1)}
+.right{display:flex;align-items:center;gap:10px}
+.icon{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line);background:none;color:var(--fg);cursor:pointer;font-size:1.1rem;display:grid;place-items:center;transition:.25s}
+.icon:hover{border-color:var(--or);color:var(--or)}
+/* Orange dot trigger in header (replaces standard hamburger) */
+.dot-trigger{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--or);background:transparent;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.dot-trigger span{width:14px;height:14px;border-radius:50%;background:var(--or);display:block;transition:transform .3s}
+.dot-trigger:hover{background:rgba(224,115,37,.14)}
+.dot-trigger:hover span{transform:scale(1.25)}
+@media(max-width:860px){
+ nav{display:none}
+ .right .btn{display:none}
 }
 
-/* ===== IPAUSE LAB (Studio Blunt Inspired Experiments) ===== */
-.lab-shell{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg2)}
-.lab-bar{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  padding:12px 16px;border-bottom:1px solid var(--line);
+/* ===== ORANGE DOT MAIN NAVIGATION SYSTEM (RIGHT RAIL + FLOATING ORB + COMMAND OVERLAY) ===== */
+.dot-rail{
+ position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:70;
+ display:flex;flex-direction:column;align-items:flex-end;gap:14px;
 }
-.lab-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.ltab{padding:5px 12px;border-radius:4px;font-size:.82rem;color:var(--muted);border:1px solid var(--line)}
-.ltab.on{background:var(--or);color:#0B0B0B;border-color:var(--or);font-weight:600}
-.lab-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
-.lab-controls input[type=text]{
-  padding:5px 10px;border:1px solid var(--line);border-radius:4px;
-  background:var(--bg);color:var(--fg);font:inherit;width:150px;
+.dot-rail a{
+ display:flex;align-items:center;gap:10px;padding:4px 0;position:relative;
 }
-.lab-controls input[type=range]{accent-color:var(--or);width:84px}
-.lab-clear{padding:4px 10px;border:1px solid var(--line);border-radius:4px;font-size:.78rem}
-.lab-clear:hover{border-color:var(--or);color:var(--or)}
-.lab-canvas-wrap{position:relative;height:340px;width:100%;cursor:crosshair;touch-action:none}
-#labCanvas{width:100%;height:100%;display:block}
-.lab-hint{
-  position:absolute;left:14px;bottom:10px;font-size:.76rem;color:var(--muted);
-  pointer-events:none;background:color-mix(in srgb,var(--bg) 75%,transparent);
-  padding:3px 8px;border-radius:4px;
+.dot-rail .dlbl{
+ font-size:.75rem;font-weight:600;letter-spacing:.03em;padding:4px 10px;border-radius:99px;
+ background:var(--fg);color:var(--bg);opacity:0;transform:translateX(8px);
+ pointer-events:none;transition:.25s;white-space:nowrap;
+}
+.dot-rail .dpt{
+ width:10px;height:10px;border-radius:50%;background:var(--line);
+ border:1.5px solid color-mix(in srgb,var(--fg) 45%,transparent);
+ transition:transform .3s cubic-bezier(.2,.9,.3,1.3),background .3s,box-shadow .3s,border-color .3s;
+}
+.dot-rail a:hover .dlbl,.dot-rail a:focus-visible .dlbl{opacity:1;transform:none}
+.dot-rail a:hover .dpt{border-color:var(--or);transform:scale(1.35)}
+.dot-rail a.active .dpt{
+ background:var(--or);border-color:var(--or);transform:scale(1.55);
+ box-shadow:0 0 0 5px rgba(224,115,37,.24);
+}
+@media(max-width:960px){.dot-rail{display:none}}
+
+/* Persistent Floating Orange Dot Orb */
+#dotOrb{
+ position:fixed;right:24px;bottom:24px;z-index:110;
+ width:56px;height:56px;border-radius:50%;border:0;background:var(--or);cursor:pointer;
+ display:grid;place-items:center;box-shadow:0 10px 30px rgba(224,115,37,.42);
+ transition:transform .3s cubic-bezier(.2,.9,.3,1.3),box-shadow .3s,background .3s;
+}
+#dotOrb::before{
+ content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid var(--or);
+ opacity:.45;animation:dotPulse 2.6s ease-out infinite;pointer-events:none;
+}
+@keyframes dotPulse{0%{transform:scale(.92);opacity:.65}100%{transform:scale(1.32);opacity:0}}
+#dotOrb:hover{transform:scale(1.1);box-shadow:0 14px 36px rgba(224,115,37,.55)}
+#dotOrb .orb-core{
+ width:10px;height:10px;border-radius:50%;background:#0B0B0B;
+ transition:transform .3s,opacity .3s;
+}
+#dotOrb .orb-x{
+ position:absolute;font:700 1.4rem/1 var(--head);color:#0B0B0B;
+ opacity:0;transform:rotate(-90deg) scale(.5);transition:.3s;
+}
+#dotOrb.open{background:var(--fg)}
+#dotOrb.open .orb-core{transform:scale(0);opacity:0}
+#dotOrb.open .orb-x{opacity:1;transform:none;color:var(--bg)}
+#dotOrb.open::before{animation:none;opacity:0}
+
+/* Orange Dot Full Navigation Overlay */
+#dotMenu{
+ position:fixed;inset:0;z-index:105;
+ background:color-mix(in srgb,#0B0B0B 92%,transparent);backdrop-filter:blur(18px);
+ color:#FBF7F1;display:flex;align-items:center;justify-content:center;
+ opacity:0;pointer-events:none;transition:opacity .35s;padding:24px;overflow-y:auto;
+}
+#dotMenu.open{opacity:1;pointer-events:auto}
+.dm-box{
+ width:min(100%,920px);display:grid;grid-template-columns:1.15fr .85fr;gap:40px;
+ transform:translateY(24px);transition:transform .4s cubic-bezier(.2,.8,.2,1);
+}
+#dotMenu.open .dm-box{transform:none}
+@media(max-width:760px){.dm-box{grid-template-columns:1fr;gap:28px;margin:auto 0}}
+.dm-kicker{font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:var(--or);margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.dm-kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or)}
+.dm-nav{list-style:none;padding:0;display:grid;gap:6px}
+.dm-nav a{
+ display:flex;align-items:center;gap:14px;padding:10px 0;border-bottom:1px solid rgba(251,247,241,.12);
+ font:800 clamp(1.5rem,3.8vw,2.6rem)/1.05 var(--head);transition:color .2s,padding-left .25s;
+}
+.dm-nav a .dm-dot{width:11px;height:11px;border-radius:50%;border:2px solid rgba(251,247,241,.35);flex:none;transition:.25s}
+.dm-nav a:hover,.dm-nav a.active{color:var(--or);padding-left:10px}
+.dm-nav a:hover .dm-dot,.dm-nav a.active .dm-dot{background:var(--or);border-color:var(--or);transform:scale(1.2)}
+.dm-quick{display:grid;gap:10px;margin-bottom:20px}
+.dm-quick a{
+ padding:13px 16px;border:1px solid rgba(224,115,37,.65);border-radius:99px;
+ font-size:.88rem;font-weight:500;display:flex;justify-content:space-between;align-items:center;
+ transition:.2s;
+}
+.dm-quick a:hover{background:var(--or);color:#0B0B0B;border-color:var(--or)}
+.dm-actions{display:flex;flex-wrap:wrap;gap:10px}
+.dm-actions button,.dm-actions a{
+ padding:10px 16px;border-radius:99px;border:1px solid rgba(251,247,241,.25);
+ font:600 .84rem var(--body);color:#FBF7F1;background:none;cursor:pointer;transition:.2s;
+}
+.dm-actions button:hover,.dm-actions a:hover{border-color:var(--or);color:var(--or)}
+
+/* ===== HERO WITH ELEVATED COVER IMAGE ===== */
+.hero{
+ padding:56px 0 64px;border:0;position:relative;overflow:hidden;
+ min-height:min(86vh,780px);display:flex;align-items:center;
+}
+.herobg{position:absolute;inset:0;z-index:0}
+.herobg img{
+ width:100%;height:100%;object-fit:cover;
+ object-position:center top; /* Keeps the cover image high & prominent, never pushed low */
+ opacity:.78;display:block;transition:opacity .4s;
+}
+.herobg::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(180deg,rgba(11,11,11,.38) 0%,rgba(11,11,11,.56) 68%,var(--bg) 100%);
+ transition:background .4s;
+}
+[data-theme=light] .herobg img{opacity:.7}
+[data-theme=light] .herobg::after{
+ background:linear-gradient(180deg,rgba(251,247,241,.52) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%);
+}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero h1{font-size:clamp(2.6rem,9.2vw,7.6rem);margin-bottom:24px;text-shadow:0 4px 28px rgba(0,0,0,.22)}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px) rotate(2deg);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 em{font-style:normal;color:var(--or);position:relative;display:inline-block}
+@keyframes up{to{opacity:1;transform:none}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;padding:18px 0 0;border-top:1px dashed var(--line)}
+.quick a{
+ display:flex;align-items:center;justify-content:center;text-align:center;
+ padding:14px 18px;border:1.5px solid var(--or);border-radius:99px;
+ font-weight:500;font-size:.9rem;transition:.25s;
+ background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(8px);
+}
+.quick a:hover{background:var(--or);color:#0B0B0B}
+
+/* marquee */
+.marquee{overflow:hidden;border-block:1px solid var(--line);padding:16px 0;margin-bottom:60px;background:var(--soft)}
+.marquee div{display:flex;width:max-content;animation:mq 22s linear infinite;font:800 clamp(1.6rem,4vw,3rem)/1 var(--head)}
+.marquee span{padding-right:30px;white-space:nowrap}
+.marquee span:nth-child(even){color:var(--or)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* layouts */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:30px}}
+.manifesto{border:1.5px solid var(--or);border-radius:24px;padding:clamp(26px,4vw,44px);background:var(--soft);display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:100%}
+.manifesto .bigquote{font:800 clamp(1.9rem,4vw,3.1rem)/1.05 var(--head);letter-spacing:-.02em}
+.manifesto .bigquote span{color:var(--or);display:block}
+.journey{display:flex;flex-wrap:wrap;gap:8px}
+.journey span{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:.82rem;font-weight:600;background:var(--bg)}
+.journey span:first-child,.journey span:last-child{border-color:var(--or);color:var(--or)}
+.block{padding:20px 0;border-top:1px solid var(--line)}
+.block p{opacity:.85}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:40px}
+.pillar{padding:24px;border:1px solid var(--line);border-radius:18px}
+.pillar p{font-size:.92rem;opacity:.8;margin-top:8px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 0}
+.tab{flex:1 1 220px;text-align:left;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--fg);font:600 1rem var(--body);cursor:pointer;transition:.25s}
+.tab small{display:block;font-weight:400;opacity:.6}
+.tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:#0B0B0B}
+.tab[aria-selected=true] small{opacity:.8}
+.panel{padding:34px 0;animation:up .5s forwards;opacity:0}
+.panel[hidden]{display:none}
+.panel h3{font-size:clamp(1.5rem,3.5vw,2.4rem);margin-bottom:10px}
+.steps{list-style:none;padding:0;margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:s}
+.steps li{counter-increment:s;padding:16px;border-left:3px solid var(--or);background:var(--soft);border-radius:0 12px 12px 0;font-weight:500}
+.steps li::before{content:counter(s)".";color:var(--or);margin-right:6px;font-family:var(--head)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:50px 0 34px}
+.card{padding:24px;border:1px solid var(--line);border-radius:18px;transition:.3s}
+.card:hover{border-color:var(--or);transform:translateY(-4px)}
+.card p{font-size:.9rem;opacity:.8;margin-top:8px}
+
+/* edutainment */
+.edu{background:var(--soft)}
+.feature{border:2px solid var(--or);border-radius:26px;padding:clamp(22px,4vw,44px);margin:30px 0}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin:26px 0}
+.stage{padding:20px;border-radius:16px;background:var(--bg);border:1px solid var(--line)}
+.stage ol{padding-left:18px;font-size:.9rem;opacity:.85;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tag{padding:9px 16px;border-radius:99px;border:1px solid var(--line);font-size:.9rem;transition:.25s}
+.tag:hover{border-color:var(--or);translate:0 -3px}
+.tag.on{background:var(--or);color:#0B0B0B;border-color:var(--or);font-weight:600}
+.tag i{font-style:normal;font-size:.72rem;margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--soft)}
+
+/* contact */
+#contact{padding-bottom:84px}
+.toggle{display:inline-flex;border:1.5px solid var(--or);border-radius:99px;overflow:hidden;margin-bottom:18px}
+.toggle button{padding:10px 20px;border:0;background:none;color:var(--fg);font:500 .9rem var(--body);cursor:pointer}
+.toggle button[aria-pressed=true]{background:var(--or);color:#0B0B0B}
+form{display:grid;gap:12px}
+input,textarea{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:inherit}
+.links{list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
+.links a{border-bottom:1px solid var(--line);display:flex;justify-content:space-between;padding:10px 0}
+.links a:hover{color:var(--or)}
+
+/* ===== MINIMALIST ORANGE SOCIAL FOOTER (Reference Style) ===== */
+footer{
+ background:#050505;color:#FBF7F1;border-top:1px solid rgba(251,247,241,.1);
+ padding:38px 0;
+}
+.footbar{
+ display:flex;align-items:center;justify-content:space-between;
+ flex-wrap:wrap;gap:20px;padding-right:74px; /* keeps right edge clear of floating orange dot */
+}
+.foot-socials{
+ display:flex;align-items:center;flex-wrap:wrap;gap:clamp(22px,4vw,42px);
+}
+.foot-socials a{
+ color:var(--or);font-size:.92rem;font-weight:500;letter-spacing:.04em;
+ transition:opacity .2s,transform .2s;display:inline-block;
+}
+.foot-socials a:hover{opacity:.72;transform:translateY(-2px)}
+.foot-copy{
+ color:var(--or);opacity:.85;font-size:.88rem;letter-spacing:.03em;
+}
+@media(max-width:640px){
+ footer{padding:32px 0 96px}
+ .footbar{padding-right:0}
 }
 
-/* ===== CONTACT & FOOTER ===== */
-.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px}
-@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-bottom:16px}
-.seg button{padding:8px 16px;font-size:.84rem;color:var(--muted)}
-.seg button[aria-pressed=true]{background:var(--or);color:#0B0B0B;font-weight:600}
-form{display:grid;gap:10px}
-input[type=text].fi,textarea.fi{
-  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:6px;
-  background:var(--bg2);color:var(--fg);font:inherit;
-}
-.dir-list{list-style:none;padding:0;border-top:1px solid var(--line);margin-top:10px}
-.dir-list li a{
-  display:flex;justify-content:space-between;padding:11px 4px;
-  border-bottom:1px solid var(--line);font-size:.9rem;transition:color .2s;
-}
-.dir-list li a:hover{color:var(--or)}
-footer{padding:26px 0 40px;font-size:.82rem;color:var(--muted)}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+/* tour pill */
+#pill{position:fixed;left:50%;bottom:24px;transform:translate(-50%,160%);z-index:100;display:flex;gap:8px;padding:8px;border-radius:99px;background:var(--fg);transition:transform .4s}
+#pill.on{transform:translate(-50%,0)}
+#pill button{border:0;border-radius:99px;padding:10px 18px;font:600 .85rem var(--body);cursor:pointer;background:var(--bg);color:var(--fg)}
+#pill button:first-child{background:var(--or);color:#0B0B0B}
+.rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
 
-/* ===== SLIDE-OVER DRAWER (for Grid & 3D clicks) ===== */
-.drawer-bg{
-  position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);
-  z-index:100;display:none;justify-content:flex-end;
-}
-.drawer-bg.open{display:flex}
-.drawer{
-  width:min(94vw,560px);height:100%;background:var(--bg);border-left:1px solid var(--line);
-  padding:26px;overflow-y:auto;display:flex;flex-direction:column;gap:16px;
-}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:14px}
-.drawer-close{padding:4px 10px;border:1px solid var(--line);border-radius:4px;font-size:.84rem}
-.drawer-close:hover{border-color:var(--or);color:var(--or)}
-.drawer h3{font-family:var(--head);font-weight:800;font-size:1.9rem;line-height:1.05}
+/* ===== ANIMATION LAYER ===== */
+#load{position:fixed;inset:0;z-index:200;background:var(--or);color:#0B0B0B;display:grid;place-items:center;font:800 clamp(3rem,16vw,10rem)/1 var(--head);animation:loadOut .9s cubic-bezier(.7,0,.2,1) 1.5s forwards}
+#load b{animation:pop .8s cubic-bezier(.2,.8,.2,1) both}
+@keyframes loadOut{to{transform:translateY(-101%);visibility:hidden}}
+@keyframes pop{from{opacity:0;transform:scale(.4) rotate(-8deg)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+#bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:120}
+#cur{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid var(--or);border-radius:50%;z-index:300;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(224,115,37,.25)}
+@media(pointer:coarse){#cur{display:none}}
+.ul{position:absolute;left:0;bottom:-.06em;width:100%;height:.14em;fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1s 2.7s forwards}
+h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(40px)}
+h2.rv.in{clip-path:inset(-25% -5% -25% -5%);transform:none}
+.card,.pillar,.stage,.manifesto{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(224,115,37,.22),transparent 70%)}
+.steps li{opacity:0;animation:up .6s forwards}
+.steps li:nth-child(2){animation-delay:.12s}.steps li:nth-child(3){animation-delay:.24s}.steps li:nth-child(4){animation-delay:.36s}.steps li:nth-child(5){animation-delay:.48s}
+
+/* ===== LIGHT/DARK SPLIT + SCROLL STORY ===== */
+section[data-theme]{background:var(--bg);color:var(--fg)}
+.sheet{border-top:0;border-radius:40px 40px 0 0;margin-top:-40px;position:relative;overflow:hidden}
+.bigrow{font:800 clamp(4.5rem,18vw,16rem)/.95 var(--head);white-space:nowrap;letter-spacing:-.04em;padding:0 0 24px;will-change:transform;color:var(--or)}
+.bigrow.out{color:transparent;-webkit-text-stroke:2px currentColor;-webkit-text-stroke-color:var(--fg)}
+.bigrow+.wrap{margin-top:30px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.hero h1 .w,.rv,.panel,.steps li{opacity:1;transform:none;clip-path:none}#load,#cur{display:none}.ul{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
+<div id="load" aria-hidden="true"><b>ipause</b></div><div id="bar"></div><div id="cur"></div>
 
-<!-- ===== STUDIO BLUNT UTILITY BAR ===== -->
 <header>
-  <div class="wrap topbar">
-    <div class="tb-left">
-      <a class="logo" href="#top" aria-label="ipause home">
-        <!-- Exact root filenames from your GitHub repo -->
-        <img class="l-dark" src="ipause%20logo%20black.png" alt="ipause">
-        <img class="l-light" src="ipause%20logo%20white.png" alt="ipause">
-      </a>
-      <span class="tb-div"></span>
-      <span class="mono" id="clock">CAI 00:00:00</span>
-      <span class="mono" id="counter">00000002026</span>
-    </div>
-
-    <div class="tb-mid">
-      <div class="view-group" role="group" aria-label="Services view mode">
-        <span>Services:</span>
-        <button class="vbtn on" data-view="list">List</button>
-        <button class="vbtn" data-view="grid">Grid</button>
-        <button class="vbtn" data-view="3d">3D</button>
-      </div>
-      <span class="tb-div"></span>
-      <a class="nav-link" href="#about">About</a>
-      <a class="nav-link" href="#lab">Lab</a>
-      <a class="nav-link" href="#contact">Contact</a>
-    </div>
-
-    <div class="tb-right">
-      <span class="mono"><span class="sq"></span>Est. 2026</span>
-      <button class="theme-btn" id="themeBtn" aria-label="Toggle dark and light mode">◐ Theme</button>
-      <a class="talk-pill" href="https://wa.me/201114850738" target="_blank" rel="noopener">WhatsApp ↗</a>
-    </div>
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="ipause home">
+   <!-- NEW LOGOS: dark mode shows "ipause black site.png", light mode shows "ipause white site.png" -->
+   <img class="l-dark" src="ipause%20black%20site.png" alt="ipause">
+   <img class="l-light" src="ipause%20white%20site.png" alt="ipause">
+  </a>
+  <nav id="nav" aria-label="Main">
+   <ul>
+    <li><a href="#top" data-sec="top" class="active">Home</a></li>
+    <li><a href="#about" data-sec="about">About</a></li>
+    <li><a href="#agency" data-sec="agency">Creative Agency</a></li>
+    <li><a href="#edutainment" data-sec="edutainment">Edutainment</a></li>
+    <li><a href="#contact" data-sec="contact">Contact</a></li>
+   </ul>
+  </nav>
+  <div class="right">
+   <button class="icon" id="theme" aria-label="Toggle dark or light mode">◐</button>
+   <a class="btn fill" href="https://wa.me/201114850738" target="_blank" rel="noopener">Let’s Talk</a>
+   <button class="dot-trigger" id="dotNavBtn" aria-label="Open ipause dot navigation" aria-expanded="false"><span></span></button>
   </div>
+ </div>
 </header>
 
-<main id="top">
-  <!-- ===== HERO & INTRO ===== -->
-  <section class="hero">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div>
-          <div class="kicker">
-            <span><span class="sq"></span>Cairo, Egypt — Welcome to our Virtual City</span>
-            <span>·</span>
-            <span>Creative Agency & Edutainment Collective</span>
-          </div>
-          <h1>we don’t just teach<span class="dot">.</span> we entertain, <span class="accent">educate,</span> empower<span class="dot">.</span></h1>
-          <p class="hero-sub">
-            <strong>ipause</strong> is a Cairo-based creative agency and edutainment collective founded to bridge education and opportunity. We deliver <strong>research-backed branding, marketing & project management</strong> for businesses — and honest <strong>1-on-1 guidance & workshops</strong> for Egypt’s youth.
-          </p>
-          <div class="cta-row">
-            <a class="cta solid" href="#index">Explore Services ↓</a>
-            <a class="cta" href="#lab">Open ipause Lab</a>
-          </div>
-        </div>
+<!-- ORANGE DOT RIGHT-SIDE SCROLL RAIL (Desktop) -->
+<aside class="dot-rail" id="dotRail" aria-label="Section dot navigation">
+ <a href="#top" data-sec="top" class="active"><span class="dlbl">Home</span><span class="dpt"></span></a>
+ <a href="#about" data-sec="about"><span class="dlbl">About</span><span class="dpt"></span></a>
+ <a href="#agency" data-sec="agency"><span class="dlbl">Creative Agency</span><span class="dpt"></span></a>
+ <a href="#edutainment" data-sec="edutainment"><span class="dlbl">Edutainment</span><span class="dpt"></span></a>
+ <a href="#contact" data-sec="contact"><span class="dlbl">Contact</span><span class="dpt"></span></a>
+</aside>
 
-        <div class="hero-art-box">
-          <!-- Exact root filename from your GitHub repo -->
-          <img src="Add%20a%20heading%203.png" alt="ipause Virtual City visual">
-          <div class="plate-meta">
-            <span>FIG. 01 — VIRTUAL CITY</span>
-            <span>PAUSE → ACT</span>
-          </div>
-        </div>
-      </div>
+<!-- FLOATING ORANGE DOT ORB (Persistent Main Navigation Hub) -->
+<button id="dotOrb" aria-label="Toggle ipause navigation menu" aria-expanded="false">
+ <span class="orb-core"></span>
+ <span class="orb-x">×</span>
+</button>
 
-      <!-- ===== LINKTREE REPLACEMENT QUICK BAR ===== -->
-      <div class="quick-bar" id="links" aria-label="Quick Links">
-        <a class="qitem" href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">
-          <div class="qmeta"><span>01 · CREATIVE AGENCY</span><span>↗</span></div>
-          <div class="qtitle">Brand Identity Client Intake & Discovery</div>
-        </a>
-        <a class="qitem" href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">
-          <div class="qmeta"><span>02 · EDUTAINMENT</span><span>↗</span></div>
-          <div class="qtitle">Book Your FREE Session!</div>
-        </a>
-        <a class="qitem" href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">
-          <div class="qmeta"><span>03 · EDUTAINMENT</span><span>↗</span></div>
-          <div class="qtitle">Educational Consulting Service</div>
-        </a>
-        <a class="qitem" href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">
-          <div class="qmeta"><span>04 · DOCUMENT</span><span>↗</span></div>
-          <div class="qtitle">© 2026 – Company Profile</div>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== INTERACTIVE INDEX (CREATIVE AGENCY 65% → EDUTAINMENT 35%) ===== -->
-  <section class="section" id="index">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="mono" style="margin-bottom:8px"><span class="sq"></span>INDEX · CLICK ANY ITEM TO INSPECT PROCESS</p>
-          <h2>What we build <span class="accent">&</span> teach<span class="dot">.</span></h2>
-        </div>
-        <div class="filters" role="group" aria-label="Filter services">
-          <button class="fbtn on" data-filter="all">All (07)</button>
-          <button class="fbtn" data-filter="agency">Creative Agency · B2B (04)</button>
-          <button class="fbtn" data-filter="edu">Edutainment · B2C (03)</button>
-        </div>
-      </div>
-
-      <!-- Dynamic container rendered in List, Grid, or 3D mode -->
-      <div id="stage"></div>
-    </div>
-  </section>
-
-  <!-- ===== ABOUT IPAUSE ===== -->
-  <section class="section" id="about">
-    <div class="wrap">
-      <div class="about-grid">
-        <div>
-          <p class="mono" style="margin-bottom:10px"><span class="sq"></span>ABOUT IPAUSE</p>
-          <p class="manifesto-big">small steps everyday<span class="dot">.</span><br><span class="accent">big change always</span><span class="dot">.</span></p>
-          <p style="color:var(--muted);max-width:56ch">
-            pause. reflect. reset. grow. Whether we’re shaping a startup’s brand strategy or helping a student navigate academic and career uncertainty, meaningful action always starts with stepping back to think clearly.
-          </p>
-          <div class="journey-strip">
-            <span class="accent">01 Pause</span><span>→</span><span>02 Think</span><span>→</span><span>03 Learn</span><span>→</span><span>04 Create</span><span>→</span><span class="accent">05 Act</span>
-          </div>
-        </div>
-
-        <div class="meta-list">
-          <div class="meta-item">
-            <b>Who we are</b>
-            <p>A Cairo-based hybrid creative agency (B2B) and edutainment collective (B2C), built to unite strategic creativity with real-world youth empowerment.</p>
-          </div>
-          <div class="meta-item">
-            <b>Our Vision</b>
-            <p>To be Egypt’s leading hub for youth-driven creativity, transforming ideas into tangible success for both our community and our clients.</p>
-          </div>
-          <div class="meta-item">
-            <b>Our Mission</b>
-            <p>To inspire and equip the next generation with creative and business skills while delivering bold, impactful solutions for our clients.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="pillars3">
-        <div class="pbox">
-          <p class="mono" style="margin-bottom:8px">01 · WHY US</p>
-          <h3>Youth Empowered</h3>
-          <p>Driven by fresh perspectives and a strong understanding of today’s audience.</p>
-        </div>
-        <div class="pbox">
-          <p class="mono" style="margin-bottom:8px">02 · WHY US</p>
-          <h3>Creative Direction</h3>
-          <p>Turning ideas into clear strategies and consistent brand experiences.</p>
-        </div>
-        <div class="pbox">
-          <p class="mono" style="margin-bottom:8px">03 · WHY US</p>
-          <h3>Affordable Excellence</h3>
-          <p>Delivering quality work and real value without unnecessary costs.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== IPAUSE LAB (Studio Blunt style micro-experiments) ===== -->
-  <section class="section" id="lab">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="mono" style="margin-bottom:8px"><span class="sq"></span>IPAUSE LAB · INTERACTIVE EXPERIMENTS</p>
-          <h2>Where calm meets <span class="accent">play</span><span class="dot">.</span></h2>
-        </div>
-        <p class="mono">3 lightweight canvas toys — try moving, clicking, or typing</p>
-      </div>
-
-      <div class="lab-shell">
-        <div class="lab-bar">
-          <div class="lab-tabs" role="tablist">
-            <button class="ltab on" data-lab="stamp">01 · Stamp</button>
-            <button class="ltab" data-lab="grid">02 · Magnetic Grid</button>
-            <button class="ltab" data-lab="lines">03 · Line Type</button>
-          </div>
-          <div class="lab-controls" id="labControls"></div>
-        </div>
-        <div class="lab-canvas-wrap">
-          <canvas id="labCanvas"></canvas>
-          <div class="lab-hint" id="labHint">Move or drag across the canvas to stamp ipause.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===== CONTACT ===== -->
-  <section class="section" id="contact" style="border-bottom:0">
-    <div class="wrap contact-grid">
-      <div>
-        <p class="mono" style="margin-bottom:10px"><span class="sq"></span>CONTACT</p>
-        <h2 style="font-family:var(--head);font-weight:800;font-size:clamp(1.8rem,4vw,3rem);line-height:1;margin-bottom:18px">
-          Got any thoughts? <span class="accent">Stop by</span><span class="dot">.</span>
-        </h2>
-        <div class="seg" role="group" aria-label="Select audience">
-          <button type="button" aria-pressed="true" data-who="Brand / Business">Brand / Business</button>
-          <button type="button" aria-pressed="false" data-who="Student / Youth">Student / Youth</button>
-        </div>
-        <form id="waForm">
-          <input class="fi" type="text" name="name" placeholder="Your name" required aria-label="Your name">
-          <textarea class="fi" name="msg" rows="4" placeholder="Tell us about your brand or what you’re navigating..." required aria-label="Your message"></textarea>
-          <div><button class="cta solid" type="submit">Send on WhatsApp ↗</button></div>
-        </form>
-      </div>
-
-      <div>
-        <p class="mono">DIRECT</p>
-        <ul class="dir-list">
-          <li><a href="mailto:ipause.co@icloud.com"><span>Email</span><span>ipause.co@icloud.com ↗</span></a></li>
-          <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp</span><span>+20 111 485 0738 ↗</span></a></li>
-        </ul>
-
-        <p class="mono" style="margin-top:26px">SOCIALS</p>
-        <ul class="dir-list">
-          <li><a href="https://instagram.com/ipause.co" target="_blank" rel="noopener"><span>Instagram</span><span>@ipause.co ↗</span></a></li>
-          <li><a href="https://tiktok.com/@ipause.co" target="_blank" rel="noopener"><span>TikTok</span><span>@ipause.co ↗</span></a></li>
-          <li><a href="https://youtube.com/@ipause_co" target="_blank" rel="noopener"><span>YouTube</span><span>@ipause_co ↗</span></a></li>
-          <li><a href="https://x.com/ipause_co" target="_blank" rel="noopener"><span>X</span><span>@ipause_co ↗</span></a></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-</main>
-
-<footer>
-  <div class="wrap">
-    <span>© 2026 ipause — Cairo, Egypt.</span>
-    <span>pause. reflect. reset. grow. small steps everyday. big change always.</span>
+<!-- ORANGE DOT NAVIGATION OVERLAY -->
+<div id="dotMenu" aria-hidden="true">
+ <div class="dm-box">
+  <div>
+   <p class="dm-kicker">ipause navigation</p>
+   <ul class="dm-nav">
+    <li><a href="#top" data-sec="top" class="active"><span class="dm-dot"></span>Home</a></li>
+    <li><a href="#about" data-sec="about"><span class="dm-dot"></span>About ipause</a></li>
+    <li><a href="#agency" data-sec="agency"><span class="dm-dot"></span>Creative Agency</a></li>
+    <li><a href="#edutainment" data-sec="edutainment"><span class="dm-dot"></span>Edutainment</a></li>
+    <li><a href="#contact" data-sec="contact"><span class="dm-dot"></span>Contact</a></li>
+   </ul>
   </div>
-</footer>
-
-<!-- ===== DETAIL DRAWER (used by Grid & 3D views) ===== -->
-<div class="drawer-bg" id="drawerBg" aria-hidden="true">
-  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="drTitle">
-    <div class="drawer-top">
-      <span class="mono" id="drMeta"></span>
-      <button class="drawer-close" id="drClose">Close ×</button>
-    </div>
-    <h3 id="drTitle"></h3>
-    <div id="drBody"></div>
+  <div>
+   <p class="dm-kicker">Quick links</p>
+   <div class="dm-quick">
+    <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a>
+    <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a>
+    <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a>
+    <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a>
+   </div>
+   <div class="dm-actions">
+    <button type="button" id="dmTheme">◐ Switch Theme</button>
+    <button type="button" id="dmTour">20-Second Pause Tour</button>
+    <a href="https://wa.me/201114850738" target="_blank" rel="noopener">WhatsApp ↗</a>
+   </div>
   </div>
+ </div>
 </div>
 
-<script>
-const $ = s => document.querySelector(s);
-const $$ = s => [...document.querySelectorAll(s)];
+<main>
+<section class="hero" id="top">
+ <!-- COVER IMAGE: positioned high & prominent -->
+ <div class="herobg" aria-hidden="true"><img src="website%20cover.png" alt=""></div>
+ <div class="wrap">
+  <p class="eyebrow">Cairo, Egypt • Welcome to our Virtual City</p>
+  <h1 id="h1">we don’t just teach. we entertain, <em>educate,</em> empower.</h1>
+  <p class="lead">ipause is a creative agency and edutainment collective. We pair bold brand strategy for businesses with real, honest guidance for Egypt’s youth.</p>
+  <div class="ctas">
+   <a class="btn fill" href="#agency">Start a Brand Project</a>
+   <button class="btn" id="tour">Take a 20-Second Pause</button>
+  </div>
+  <!-- QUICK ACCESS STRIP (Linktree replacement) -->
+  <div class="quick" id="quick">
+   <a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery</a>
+   <a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session!</a>
+   <a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Educational Consulting Service</a>
+   <a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">© 2026 – Company Profile</a>
+  </div>
+ </div>
+</section>
 
-/* ===== 1. LIVE CAIRO CLOCK & COUNTER ===== */
-let ticks = 2026000;
-function updateClock(){
-  try{
-    const t = new Intl.DateTimeFormat('en-GB',{
-      timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false
-    }).format(new Date());
-    $('#clock').textContent = 'CAI ' + t;
-  }catch(e){
-    $('#clock').textContent = 'CAI LIVE';
-  }
-  ticks += 3;
-  $('#counter').textContent = String(ticks).padStart(11,'0');
-}
-updateClock();
-setInterval(updateClock, 1000);
-
-/* ===== 2. THEME TOGGLE (Auto logo swap via CSS) ===== */
-$('#themeBtn').onclick = () => {
-  const r = document.documentElement;
-  r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark';
-  drawLabStatic();
-};
-
-/* ===== 3. SERVICES DATA (65% Creative Agency / 35% Edutainment — ZERO client work) ===== */
-const ITEMS = [
-  {
-    id:'01', cat:'agency', catLabel:'Creative Agency · B2B', status:'Active',
-    title:'Visual Identity & Branding',
-    summary:'Logo design, brand identity kits, and cohesive visual assets built on research and strategy—never just execution.',
-    steps:[
-      {k:'01', t:'Concept & Research', d:'We explore your brand, audience, and goals to shape a strong creative concept.'},
-      {k:'02', t:'Create Strategy', d:'We build a clear plan that guides every design decision in the right direction.'},
-      {k:'03', t:'Design & Implementation', d:'We turn the strategy into polished designs and bring the identity to life.'},
-      {k:'04', t:'Delivery & Support', d:'We deliver the final brand system and stay available for any needed support.'}
-    ],
-    ctas:[
-      {label:'Brand Identity Client Intake & Discovery ↗', url:'https://tally.so/r/je6AZ6', solid:true},
-      {label:'© 2026 Company Profile ↗', url:'https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing'}
-    ]
-  },
-  {
-    id:'02', cat:'agency', catLabel:'Creative Agency · B2B', status:'Active',
-    title:'Project Management',
-    summary:'End-to-end planning, coordination, and execution for events, campaigns, and creative projects.',
-    steps:[
-      {k:'01', t:'Intake', d:'Collecting project details, requirements, and objectives.'},
-      {k:'02', t:'Kickoff', d:'Aligning the team, assigning tasks, and setting timelines.'},
-      {k:'03', t:'Production', d:'Creating and developing the project deliverables.'},
-      {k:'04', t:'Review', d:'Checking the work and making necessary revisions.'},
-      {k:'05', t:'Delivery', d:'Finalizing and delivering the completed project.'}
-    ],
-    ctas:[
-      {label:'Start a Project on WhatsApp ↗', url:'https://wa.me/201114850738', solid:true}
-    ]
-  },
-  {
-    id:'03', cat:'agency', catLabel:'Creative Agency · B2B', status:'Active',
-    title:'Creative Marketing',
-    summary:'Social media campaigns, market research, and digital strategy tailored to amplify your brand presence in Egypt.',
-    steps:[
-      {k:'01', t:'Intake & Research', d:'Gather market intelligence, audience insights, and competitive analysis.'},
-      {k:'02', t:'Analysis & Workshop', d:'Synthesize findings into positioning, messaging, and strategic direction.'},
-      {k:'03', t:'Strategy Creation', d:'Build a detailed marketing plan with tactics, timeline, and budget.'},
-      {k:'04', t:'Delivery & Support', d:'Present the plan and support execution.'}
-    ],
-    ctas:[
-      {label:'Discuss Your Campaign ↗', url:'https://wa.me/201114850738', solid:true},
-      {label:'© 2026 Company Profile ↗', url:'https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing'}
-    ]
-  },
-  {
-    id:'04', cat:'agency', catLabel:'Creative Agency · B2B', status:'Standard',
-    title:'Standard Agency Deliverables',
-    summary:'Clear, tangible outputs at every stage so you always see the strategic thinking behind the creative work.',
-    steps:[
-      {k:'01', t:'Intake', d:'Discovery of goals, audience, competitors, and challenges.'},
-      {k:'02', t:'Documents', d:'Plan, presentations, roadmap, and creative guidelines.'},
-      {k:'03', t:'Digital Assets', d:'Templates, designs, content calendars, and brand files.'},
-      {k:'04', t:'Follow Up', d:'Day-to-day performance tracking and optimization support.'}
-    ],
-    ctas:[
-      {label:'Brand Identity Client Intake ↗', url:'https://tally.so/r/je6AZ6', solid:true}
-    ]
-  },
-  {
-    id:'05', cat:'edu', catLabel:'Edutainment · B2C', status:'Active',
-    title:'Private Educational Consulting',
-    summary:'A 5-session 1-on-1 journey going far beyond choosing a university major — covering specialization tracks, skills to build, self-doubt, and alternative paths.',
-    steps:[
-      {k:'SESSION 1', t:'Initial Exploration', d:'Deep dive into your current situation, interests, preferences, goals, challenges, and background.'},
-      {k:'BETWEEN SESSIONS', t:'Client Reflection Guidance', d:'A dedicated 1-week reflection PDF plus a visually creative Personalized Plan structured around four exact pillars:', list:['Where are we now?','Our Goal.','Exploration plan.','Actions.']},
-      {k:'SESSIONS 2–5', t:'Flexible Follow-Ups', d:'Progress reviews, adjustments, and ongoing WhatsApp & email support.'}
-    ],
-    ctas:[
-      {label:'Book Your FREE Session! ↗', url:'https://tally.so/r/X5JL1P', solid:true},
-      {label:'Educational Consulting Service ↗', url:'https://tally.so/r/5Xjb8N'}
-    ]
-  },
-  {
-    id:'06', cat:'edu', catLabel:'Edutainment · B2C', status:'Active',
-    title:'Edutainment Programs & Workshops',
-    summary:'Innovative, mindset-building workshops and skill-building experiences empowering Egyptian youth to thrive in the marketplace.',
-    steps:[
-      {k:'FORMAT', t:'Interactive & Practical', d:'Built to entertain, educate, and empower — zero dry lectures or motivational clichés.'},
-      {k:'AUDIENCE', t:'Students & Graduates', d:'Designed for high schoolers (Thanaweya Amma, IGCSE, American), university students, and recent grads.'},
-      {k:'OUTCOME', t:'Real-World Readiness', d:'Bridging education and real market opportunity with practical skills.'}
-    ],
-    ctas:[
-      {label:'Book Your FREE Session! ↗', url:'https://tally.so/r/X5JL1P', solid:true}
-    ]
-  },
-  {
-    id:'07', cat:'edu', catLabel:'Edutainment · B2C', status:'In Development',
-    title:'What’s Brewing Next',
-    summary:'Upcoming B2C learning products and our long-term educational hub currently in development under the ipause umbrella.',
-    steps:[
-      {k:'COURSE', t:'Practical Marketing Course', d:'3-module Egypt-focused program: Marketing Introduction, Marketing Psychology, and How to Sell the Campaign.'},
-      {k:'GAME', t:'Interactive Youth Card Game', d:'Self-exploration across Interests, Character, and Psychological Effects.'},
-      {k:'VISION', t:'ipause Digital Academy', d:'Our long-term multi-disciplinary digital learning platform for practical youth education at scale.'}
-    ],
-    ctas:[
-      {label:'Join the Waitlist via WhatsApp ↗', url:'https://wa.me/201114850738'}
-    ]
-  }
-];
-
-let currentView = 'list';
-let currentFilter = 'all';
-let idx3d = 0;
-
-function detailHTML(item){
-  const steps = item.steps.map(s => `
-    <div class="step-box">
-      <small>${s.k}</small>
-      <b>${s.t}</b>
-      <p>${s.d}</p>
-      ${s.list ? '<ol>' + s.list.map(x => `<li>${x}</li>`).join('') + '</ol>' : ''}
+<section id="about" style="padding-top:0;border:0">
+ <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+ <div class="wrap">
+  <div class="split">
+   <div>
+    <p class="eyebrow">Who are we?</p>
+    <h2>Introducing <span class="accent">ipause</span></h2>
+    <div class="block"><h3>Who we are</h3><p>A Cairo-based hybrid creative agency (B2B) and edutainment collective (B2C), founded to bridge education and opportunity. Our philosophy: pause, think, learn, create, act.</p></div>
+    <div class="block"><h3>Our vision</h3><p>To be Egypt’s leading hub for youth-driven creativity, turning ideas into tangible success for our community and our clients.</p></div>
+    <div class="block"><h3>Our mission</h3><p>To inspire and equip the next generation with creative and business skills, while delivering bold, impactful solutions for our clients.</p></div>
+   </div>
+   <div class="manifesto rv">
+    <p class="eyebrow" style="margin:0">Our philosophy</p>
+    <div class="bigquote">small steps everyday.<span>big change always.</span></div>
+    <p style="opacity:.8">pause. reflect. reset. grow. Whether we’re building a brand from scratch or guiding a student through uncertainty, meaningful action starts with stepping back.</p>
+    <div class="journey" aria-label="ipause process philosophy">
+     <span>Pause</span><span>→ Think</span><span>→ Learn</span><span>→ Create</span><span>→ Act</span>
     </div>
-  `).join('');
-  const ctas = item.ctas.map(c =>
-    `<a class="cta ${c.solid ? 'solid' : ''}" href="${c.url}" target="_blank" rel="noopener">${c.label}</a>`
-  ).join('');
-  return `<p class="d-summary">${item.summary}</p><div class="step-grid">${steps}</div><div class="cta-row">${ctas}</div>`;
+   </div>
+  </div>
+  <p class="eyebrow" style="margin-top:56px">Why us?</p>
+  <div class="pillars">
+   <div class="pillar"><h3>Youth Empowered</h3><p>Fresh perspectives and a strong understanding of today’s audience.</p></div>
+   <div class="pillar"><h3>Creative Direction</h3><p>Ideas turned into clear strategies and consistent brand experiences.</p></div>
+   <div class="pillar"><h3>Affordable Excellence</h3><p>Quality work and real value without unnecessary costs.</p></div>
+  </div>
+ </div>
+</section>
+
+<section id="agency" class="sheet" data-theme="dark">
+ <div class="bigrow" data-x="-1" style="margin-top:20px">creative agency</div>
+ <div class="wrap">
+  <p class="eyebrow">Creative agency • for businesses</p>
+  <h2>Strategy first. <span class="accent">Then</span> design.</h2>
+  <p class="lead">We start with market research, marketing strategy and creative direction, so what we make is never just execution.</p>
+  <div class="tabs" role="tablist">
+   <button class="tab" role="tab" aria-selected="true" aria-controls="p0" id="t0">Visual Identity & Branding<small>01</small></button>
+   <button class="tab" role="tab" aria-selected="false" aria-controls="p1" id="t1">Project Management<small>02</small></button>
+   <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">Creative Marketing<small>03</small></button>
+  </div>
+  <div class="panel" role="tabpanel" id="p0" aria-labelledby="t0">
+   <h3>Visual Identity & Branding</h3><p class="lead">Logo design, brand identity kits and visual assets for startups and established businesses.</p>
+   <ol class="steps"><li>Concept & Research</li><li>Create Strategy</li><li>Design & Implementation</li><li>Delivery & Support</li></ol>
+  </div>
+  <div class="panel" role="tabpanel" id="p1" aria-labelledby="t1" hidden>
+   <h3>Project Management</h3><p class="lead">End-to-end planning and execution for events, campaigns and creative projects.</p>
+   <ol class="steps"><li>Intake</li><li>Kickoff</li><li>Production</li><li>Review</li><li>Delivery</li></ol>
+  </div>
+  <div class="panel" role="tabpanel" id="p2" aria-labelledby="t2" hidden>
+   <h3>Creative Marketing</h3><p class="lead">Social media campaigns and digital strategy tailored to amplify your brand’s presence.</p>
+   <ol class="steps"><li>Intake & Research</li><li>Analysis & Workshop</li><li>Strategy Creation</li><li>Delivery & Support</li></ol>
+  </div>
+  <h3 style="margin-top:40px">Our standard deliverables</h3>
+  <div class="cards">
+   <div class="card"><h3>Intake</h3><p>Discovery of goals, audience, competitors and challenges.</p></div>
+   <div class="card"><h3>Documents</h3><p>Plan, presentations, roadmap and creative guidelines.</p></div>
+   <div class="card"><h3>Digital Assets</h3><p>Templates, designs, content calendars and brand files.</p></div>
+   <div class="card"><h3>Follow Up</h3><p>Day-to-day performance tracking and optimization support.</p></div>
+  </div>
+  <div class="ctas" style="margin-bottom:0">
+   <a class="btn fill" href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener">Brand Identity Client Intake & Discovery →</a>
+   <a class="btn" href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener">View © 2026 Company Profile</a>
+  </div>
+ </div>
+</section>
+
+<section id="edutainment" class="edu sheet" data-theme="light">
+ <div class="bigrow out" data-x="1" style="margin-top:20px">edutainment</div>
+ <div class="wrap">
+  <p class="eyebrow">Edutainment collective • for students & youth</p>
+  <h2>Clarity for what’s <span class="accent">next</span></h2>
+  <p class="lead">Mindset-building programs, workshops and honest 1-on-1 guidance for Egyptian youth facing academic, skill and career uncertainty.</p>
+  <div class="feature">
+   <h3 style="font-size:clamp(1.5rem,3.5vw,2.4rem)">Educational Consulting</h3>
+   <p class="lead" style="margin-top:10px">This goes beyond choosing a university major. We cover specialization tracks, skills to build, self-doubt and alternative paths.</p>
+   <div class="stages">
+    <div class="stage"><h3>Session 1</h3><p>Initial Exploration of your current situation, interests, goals and challenges.</p></div>
+    <div class="stage"><h3>Between sessions</h3><p><b>Client Reflection Guidance</b> (1-week reflection PDF) and a <b>Personalized Plan</b>:</p><ol><li>Where are we now?</li><li>Our Goal.</li><li>Exploration plan.</li><li>Actions.</li></ol></div>
+    <div class="stage"><h3>Sessions 2–5</h3><p>Flexible follow-ups with ongoing WhatsApp and email support.</p></div>
+   </div>
+   <div class="ctas" style="margin:0">
+    <a class="btn fill" href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener">Book Your FREE Session! →</a>
+    <a class="btn" href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener">Explore Educational Consulting Service</a>
+   </div>
+  </div>
+  <h3>Programs & what’s brewing next</h3>
+  <div class="tags">
+   <span class="tag on">Skill-Building Workshops & Youth Programs <i>Active</i></span>
+   <span class="tag">Practical Marketing Course (3-module Egypt program) <i>Coming soon</i></span>
+   <span class="tag">Interactive Youth Card Game: Interests, Character, Psychological Effects <i>Coming soon</i></span>
+   <span class="tag">ipause Digital Academy <i>Coming soon</i></span>
+  </div>
+ </div>
+</section>
+
+<section id="contact" class="sheet" data-theme="dark">
+ <div class="wrap split">
+  <div>
+   <h2>Got any thoughts? <span class="accent">Feel free to stop by</span></h2>
+   <div class="toggle" role="group" aria-label="Who are you?">
+    <button type="button" aria-pressed="true" data-t="Brand / Business">Brand / Business</button>
+    <button type="button" aria-pressed="false" data-t="Student / Youth">Student / Youth</button>
+   </div>
+   <!-- Sends to WhatsApp with pre-filled text; no backend needed -->
+   <form id="form">
+    <input name="n" placeholder="Your name" required aria-label="Your name">
+    <textarea name="m" rows="4" placeholder="What’s on your mind?" required aria-label="Message"></textarea>
+    <button class="btn fill" type="submit">Send on WhatsApp</button>
+   </form>
+  </div>
+  <div>
+   <h3>Direct</h3>
+   <ul class="links">
+    <li><a href="mailto:ipause.co@icloud.com"><span>ipause.co@icloud.com</span><span>↗</span></a></li>
+    <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp: +20 111 485 0738</span><span>↗</span></a></li>
+   </ul>
+   <h3 style="margin-top:32px">Quick forms & profile</h3>
+   <ul class="links">
+    <li><a href="https://tally.so/r/je6AZ6" target="_blank" rel="noopener"><span>Brand Identity Intake & Discovery</span><span>↗</span></a></li>
+    <li><a href="https://tally.so/r/X5JL1P" target="_blank" rel="noopener"><span>Book Your FREE Session!</span><span>↗</span></a></li>
+    <li><a href="https://tally.so/r/5Xjb8N" target="_blank" rel="noopener"><span>Educational Consulting Service</span><span>↗</span></a></li>
+    <li><a href="https://drive.google.com/file/d/1UT2rYBLOQpt3xFPFQC0_5LMTtXiD8SLG/view?usp=sharing" target="_blank" rel="noopener"><span>© 2026 – Company Profile</span><span>↗</span></a></li>
+   </ul>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- MINIMALIST ORANGE SOCIAL FOOTER -->
+<footer>
+ <div class="wrap footbar">
+  <div class="foot-socials" aria-label="Social media accounts">
+   <a href="https://instagram.com/ipause.co" target="_blank" rel="noopener">Instagram</a>
+   <a href="https://tiktok.com/@ipause.co" target="_blank" rel="noopener">TikTok</a>
+   <a href="https://youtube.com/@ipause_co" target="_blank" rel="noopener">YouTube</a>
+   <a href="https://x.com/ipause_co" target="_blank" rel="noopener">X</a>
+  </div>
+  <div class="foot-copy">© 2026 ipause</div>
+ </div>
+</footer>
+
+<div id="pill" role="group" aria-label="Guided tour controls"><button id="pp">Pause</button><button id="st">Stop</button></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+
+// Theme toggle (swaps ipause black site.png / ipause white site.png via CSS)
+function toggleTheme(){
+ const r=document.documentElement;
+ r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';
 }
+$('#theme').onclick=toggleTheme;
+$('#dmTheme').onclick=toggleTheme;
 
-function getFiltered(){
-  return currentFilter === 'all' ? ITEMS : ITEMS.filter(x => x.cat === currentFilter);
+// Orange Dot Main Navigation System
+const dotMenu=$('#dotMenu'),dotOrb=$('#dotOrb'),dotNavBtn=$('#dotNavBtn');
+function setDotMenu(open){
+ dotMenu.classList.toggle('open',open);
+ dotOrb.classList.toggle('open',open);
+ dotMenu.setAttribute('aria-hidden',!open);
+ dotOrb.setAttribute('aria-expanded',open);
+ dotNavBtn.setAttribute('aria-expanded',open);
 }
+dotOrb.onclick=()=>setDotMenu(!dotMenu.classList.contains('open'));
+dotNavBtn.onclick=()=>setDotMenu(!dotMenu.classList.contains('open'));
+dotMenu.onclick=e=>{if(e.target===dotMenu)setDotMenu(false)};
+$$('#dotMenu a').forEach(a=>a.onclick=()=>setDotMenu(false));
 
-function renderStage(){
-  const list = getFiltered();
-  const stage = $('#stage');
-  if(idx3d >= list.length) idx3d = 0;
-
-  if(currentView === 'list'){
-    stage.innerHTML = `<div class="index-list">${list.map((it, i) => `
-      <div class="row ${i===0 ? 'open' : ''}">
-        <button class="row-head" type="button" aria-expanded="${i===0}">
-          <span class="row-num">${it.id}</span>
-          <span class="row-title">${it.title}</span>
-          <span class="row-cat">${it.catLabel}</span>
-          <span class="row-status"><span class="sq"></span>${it.status}</span>
-          <span class="row-plus">+</span>
-        </button>
-        <div class="row-body">${detailHTML(it)}</div>
-      </div>
-    `).join('')}</div>`;
-
-    $$('.row-head').forEach(btn => {
-      btn.onclick = () => {
-        const row = btn.parentElement;
-        const isOpen = row.classList.toggle('open');
-        btn.setAttribute('aria-expanded', isOpen);
-      };
-    });
-  }
-  else if(currentView === 'grid'){
-    stage.innerHTML = `<div class="index-grid">${list.map(it => `
-      <button class="gcard" type="button" data-open="${it.id}">
-        <div>
-          <div class="gcard-top"><span>${it.id} · ${it.catLabel}</span><span><span class="sq"></span>${it.status}</span></div>
-          <h3>${it.title}<span class="dot">.</span></h3>
-          <p>${it.summary}</p>
-        </div>
-        <div class="gcard-foot"><span>${it.steps.length} stages / modules</span><span>Inspect ↗</span></div>
-      </button>
-    `).join('')}</div>`;
-    $$('[data-open]').forEach(el => el.onclick = () => openDrawer(el.dataset.open));
-  }
-  else {
-    stage.innerHTML = `
-      <div class="stage3d-wrap">
-        <div class="stage3d" id="deck3d">
-          ${list.map((it, i) => `
-            <div class="card3d" data-i="${i}" data-id="${it.id}">
-              <div>
-                <div class="gcard-top"><span>${it.id} · ${it.catLabel}</span><span><span class="sq"></span>${it.status}</span></div>
-                <h3>${it.title}<span class="dot">.</span></h3>
-                <p>${it.summary}</p>
-              </div>
-              <div class="gcard-foot"><span>Click active card to inspect process</span><span>${i+1} / ${list.length}</span></div>
-            </div>
-          `).join('')}
-        </div>
-        <div class="controls3d">
-          <button type="button" id="prev3d">← Prev</button>
-          <span class="mono" id="label3d"></span>
-          <button type="button" id="next3d">Next →</button>
-        </div>
-      </div>`;
-    layout3D(list);
-    $('#prev3d').onclick = () => { idx3d = (idx3d - 1 + list.length) % list.length; layout3D(list); };
-    $('#next3d').onclick = () => { idx3d = (idx3d + 1) % list.length; layout3D(list); };
-    $$('.card3d').forEach(c => {
-      c.onclick = () => {
-        const i = +c.dataset.i;
-        if(i === idx3d) openDrawer(c.dataset.id);
-        else { idx3d = i; layout3D(list); }
-      };
-    });
-  }
+// Active section sync across Header, Orange Dot Rail, and Orange Dot Overlay
+const secIds=['top','about','agency','edutainment','contact'];
+const secEls=secIds.map(id=>$('#'+id)).filter(Boolean);
+function syncActiveSection(){
+ const mid=scrollY+innerHeight*0.38;
+ let cur='top';
+ for(const s of secEls){if(mid>=s.offsetTop)cur=s.id}
+ $$('[data-sec]').forEach(a=>a.classList.toggle('active',a.dataset.sec===cur));
 }
+addEventListener('scroll',syncActiveSection,{passive:true});
+syncActiveSection();
 
-function layout3D(list){
-  const cards = $$('.card3d');
-  cards.forEach((c, i) => {
-    let d = i - idx3d;
-    if(d > list.length / 2) d -= list.length;
-    if(d < -list.length / 2) d += list.length;
-    const abs = Math.abs(d);
-    c.classList.toggle('active', d === 0);
-    c.style.zIndex = 20 - abs;
-    c.style.opacity = abs > 2 ? 0 : 1 - abs * 0.28;
-    c.style.pointerEvents = abs > 2 ? 'none' : 'auto';
-    c.style.transform = `translateX(${d * 145}px) translateZ(${-abs * 110}px) rotateY(${-d * 18}deg) scale(${1 - abs * 0.08})`;
-  });
-  const cur = list[idx3d];
-  if(cur) $('#label3d').textContent = `${cur.id} · ${cur.title}`;
-}
+// kinetic headline
+const h=$('#h1');h.innerHTML=h.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<>]+)/g,(m,em,w)=>em?'<span class="w"><em>'+em.slice(4,-5)+'</em></span>':'<span class="w">'+w+'</span>').replace(/<\/span>(?=<span)/g,'</span> ');
+$$('.w').forEach((w,i)=>w.style.animationDelay=1.5+i*.09+'s');
+$('#h1 em').insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8Q50 0 100 7T198 5"/></svg>');
 
-/* View & filter bindings */
-$$('.vbtn').forEach(b => b.onclick = () => {
-  $$('.vbtn').forEach(x => x.classList.toggle('on', x === b));
-  currentView = b.dataset.view;
-  renderStage();
-  $('#index').scrollIntoView({behavior:'smooth'});
-});
-$$('.fbtn').forEach(b => b.onclick = () => {
-  $$('.fbtn').forEach(x => x.classList.toggle('on', x === b));
-  currentFilter = b.dataset.filter;
-  idx3d = 0;
-  renderStage();
-});
+// marquee
+$('#mq').innerHTML=('<span>pause…</span><span>rethink…</span><span>resume…</span>').repeat(8);
 
-/* Drawer */
-function openDrawer(id){
-  const it = ITEMS.find(x => x.id === id);
-  if(!it) return;
-  $('#drMeta').textContent = `${it.id} · ${it.catLabel} · ${it.status}`;
-  $('#drTitle').innerHTML = it.title + '<span class="dot">.</span>';
-  $('#drBody').innerHTML = detailHTML(it);
-  $('#drawerBg').classList.add('open');
-  $('#drawerBg').setAttribute('aria-hidden','false');
-}
-function closeDrawer(){
-  $('#drawerBg').classList.remove('open');
-  $('#drawerBg').setAttribute('aria-hidden','true');
-}
-$('#drClose').onclick = closeDrawer;
-$('#drawerBg').onclick = e => { if(e.target === $('#drawerBg')) closeDrawer(); };
-addEventListener('keydown', e => { if(e.key === 'Escape') closeDrawer(); });
+// tabs
+const tabs=$$('.tab');
+tabs.forEach((t,i)=>t.onclick=()=>tabs.forEach((x,j)=>{x.setAttribute('aria-selected',i===j);$('#p'+j).hidden=i!==j}));
 
-renderStage();
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.pillar,.card,.stage,.block,.feature,.manifesto,h2,.wrap>.lead,.tag').forEach(e=>{e.classList.add('rv');e.style.transitionDelay=Math.min([...e.parentNode.children].indexOf(e),6)*.09+'s';io.observe(e)});
 
-/* ===== 4. IPAUSE LAB (3 Studio Blunt Inspired Canvas Experiments) ===== */
-const canvas = $('#labCanvas');
-const ctx = canvas.getContext('2d');
-let labMode = 'stamp';
-let labRAF = null;
-let pointer = {x:-999, y:-999, down:false};
-let stamps = [];
-let gridSize = 26, gridPull = 70;
-let lineWord = 'ipause.';
-let linePhase = 0;
+// contact -> WhatsApp
+let who='Brand / Business';
+$$('.toggle button').forEach(b=>b.onclick=()=>{$$('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));who=b.dataset.t});
+$('#form').onsubmit=e=>{e.preventDefault();const f=e.target;
+ open('https://wa.me/201114850738?text='+encodeURIComponent('Hi ipause! I’m '+f.n.value+' ('+who+').\n\n'+f.m.value),'_blank')};
 
-function colors(){
-  const dark = document.documentElement.dataset.theme === 'dark';
-  return {
-    bg: dark ? '#141414' : '#F1EBE1',
-    fg: dark ? '#FBF7F1' : '#0B0B0B',
-    or: '#E07325'
-  };
-}
-
-function resizeLab(){
-  const r = canvas.parentElement.getBoundingClientRect();
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  canvas.width = r.width * dpr;
-  canvas.height = r.height * dpr;
-  ctx.setTransform(dpr,0,0,dpr,0,0);
-  drawLabStatic();
-}
-
-function setLabControls(){
-  const box = $('#labControls');
-  const hint = $('#labHint');
-  if(labMode === 'stamp'){
-    box.innerHTML = `<button class="lab-clear" id="labClear">Clear Canvas</button>`;
-    $('#labClear').onclick = () => { stamps = []; drawLabStatic(); };
-    hint.textContent = 'Move or drag across the canvas to stamp ipause.';
-  } else if(labMode === 'grid'){
-    box.innerHTML = `
-      <label>Size <input id="gSize" type="range" min="16" max="42" value="${gridSize}"></label>
-      <label>Pull <input id="gPull" type="range" min="20" max="140" value="${gridPull}"></label>`;
-    $('#gSize').oninput = e => gridSize = +e.target.value;
-    $('#gPull').oninput = e => gridPull = +e.target.value;
-    hint.textContent = 'Move your cursor to bend the magnetic grid.';
-  } else {
-    box.innerHTML = `<label>Word <input id="lWord" type="text" maxlength="16" value="${lineWord}"></label>`;
-    $('#lWord').oninput = e => lineWord = e.target.value || 'ipause.';
-    hint.textContent = 'Type any word above to generate live kinetic line type.';
-  }
-}
-
-function drawLabStatic(){
-  if(labMode === 'stamp') renderStamps();
-}
-
-function renderStamps(){
-  const c = colors();
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  ctx.fillStyle = c.bg;
-  ctx.fillRect(0,0,w,h);
-  if(!stamps.length){
-    ctx.fillStyle = c.fg;
-    ctx.globalAlpha = .16;
-    ctx.font = '800 54px "Bricolage Grotesque", sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('ipause.', w/2, h/2);
-    ctx.globalAlpha = 1;
-  }
-  stamps.forEach(s => {
-    ctx.save();
-    ctx.translate(s.x, s.y);
-    ctx.rotate(s.rot);
-    ctx.font = `800 ${s.sz}px "Bricolage Grotesque", sans-serif`;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillStyle = s.orange ? c.or : c.fg;
-    ctx.fillText('ipause.', 0, 0);
-    ctx.restore();
-  });
-}
-
-function labLoop(){
-  const c = colors();
-  const w = canvas.clientWidth, h = canvas.clientHeight;
-  if(labMode === 'grid'){
-    ctx.fillStyle = c.bg;
-    ctx.fillRect(0,0,w,h);
-    for(let x = gridSize; x < w; x += gridSize){
-      for(let y = gridSize; y < h; y += gridSize){
-        const dx = pointer.x - x, dy = pointer.y - y;
-        const dist = Math.hypot(dx, dy);
-        const f = dist < gridPull * 2.2 ? (1 - dist / (gridPull * 2.2)) : 0;
-        const px = x + dx * f * 0.45;
-        const py = y + dy * f * 0.45;
-        const sz = 4 + f * 7;
-        ctx.fillStyle = f > 0.35 ? c.or : c.fg;
-        ctx.globalAlpha = 0.28 + f * 0.72;
-        ctx.fillRect(px - sz/2, py - sz/2, sz, sz);
-      }
-    }
-    ctx.globalAlpha = 1;
-  } else if(labMode === 'lines'){
-    linePhase += 0.04;
-    ctx.fillStyle = c.bg;
-    ctx.fillRect(0,0,w,h);
-    // Draw offscreen text mask then render crisp horizontal scan lines
-    const off = document.createElement('canvas');
-    off.width = Math.max(1, Math.floor(w));
-    off.height = Math.max(1, Math.floor(h));
-    const ox = off.getContext('2d');
-    const fs = Math.min(w / Math.max(lineWord.length * 0.62, 3), 130);
-    ox.font = `800 ${fs}px "Bricolage Grotesque", sans-serif`;
-    ox.textAlign = 'center';
-    ox.textBaseline = 'middle';
-    ox.fillStyle = '#fff';
-    ox.fillText(lineWord, w/2, h/2);
-    const data = ox.getImageData(0,0,off.width,off.height).data;
-    const gap = 7;
-    ctx.lineWidth = 2.5;
-    for(let y = 10; y < off.height - 10; y += gap){
-      const shift = Math.sin(y * 0.06 + linePhase) * 8;
-      let drawing = false;
-      ctx.beginPath();
-      for(let x = 0; x < off.width; x += 3){
-        const a = data[(y * off.width + x) * 4 + 3];
-        if(a > 120){
-          if(!drawing){ ctx.moveTo(x + shift, y); drawing = true; }
-          else ctx.lineTo(x + shift, y);
-        } else {
-          drawing = false;
-        }
-      }
-      ctx.strokeStyle = (Math.floor(y / gap) % 4 === 0) ? c.or : c.fg;
-      ctx.stroke();
-    }
-  }
-  labRAF = requestAnimationFrame(labLoop);
-}
-
-let lastStamp = 0;
-function addStamp(x, y){
-  const now = performance.now();
-  if(now - lastStamp < 45) return;
-  lastStamp = now;
-  stamps.push({
-    x, y,
-    sz: 24 + Math.random() * 24,
-    rot: (Math.random() - 0.5) * 0.35,
-    orange: stamps.length % 3 === 0
-  });
-  if(stamps.length > 75) stamps.shift();
-  renderStamps();
-}
-
-canvas.addEventListener('pointerdown', e => {
-  const r = canvas.getBoundingClientRect();
-  pointer = {x: e.clientX - r.left, y: e.clientY - r.top, down:true};
-  if(labMode === 'stamp') addStamp(pointer.x, pointer.y);
-});
-canvas.addEventListener('pointermove', e => {
-  const r = canvas.getBoundingClientRect();
-  pointer.x = e.clientX - r.left;
-  pointer.y = e.clientY - r.top;
-  if(labMode === 'stamp' && (pointer.down || e.pointerType === 'mouse')) addStamp(pointer.x, pointer.y);
-});
-addEventListener('pointerup', () => pointer.down = false);
-
-$$('.ltab').forEach(t => t.onclick = () => {
-  $$('.ltab').forEach(x => x.classList.toggle('on', x === t));
-  labMode = t.dataset.lab;
-  setLabControls();
-  drawLabStatic();
+// 20-second guided tour
+let raf,paused=false,el=0,last=0,from=0,dist=0;const pill=$('#pill'),DUR=20000;
+const jump=y=>scrollTo({top:y,behavior:'instant'});
+function tick(t){if(paused)return;el+=t-last;last=t;const p=Math.min(el/DUR,1);jump(from+dist*p);p<1?raf=requestAnimationFrame(tick):stop()}
+function begin(){setDotMenu(false);stop();jump(0);from=0;dist=document.documentElement.scrollHeight-innerHeight;el=0;paused=false;$('#pp').textContent='Pause';pill.classList.add('on');last=performance.now();raf=requestAnimationFrame(tick)}
+function stop(){cancelAnimationFrame(raf);pill.classList.remove('on')}
+$('#tour').onclick=begin;$('#dmTour').onclick=begin;$('#st').onclick=stop;
+$('#pp').onclick=e=>{paused=!paused;e.target.textContent=paused?'Resume':'Pause';if(!paused){last=performance.now();raf=requestAnimationFrame(tick)}};
+['wheel','touchstart','mousedown'].forEach(ev=>addEventListener(ev,()=>pill.classList.contains('on')&&stop(),{passive:true}));
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'){setDotMenu(false);stop()}
+ else if(pill.classList.contains('on')&&['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key))stop();
 });
 
-setLabControls();
-resizeLab();
-addEventListener('resize', resizeLab);
-labLoop();
+// ===== animation engine: cursor, scroll progress, velocity marquee, spotlight, magnetic buttons =====
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm){
+ const cur=$('#cur'),bar=$('#bar'),mqa=$('#mq').getAnimations()[0];
+ let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,ly=scrollY,v=0,rate=1;
+ addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cur.style.opacity=1});
+ addEventListener('scroll',()=>{v+=scrollY-ly;ly=scrollY},{passive:true});
+ document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,.tag')));
+ (function loop(){
+  cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform='translate('+cx+'px,'+cy+'px)';
+  const max=document.documentElement.scrollHeight-innerHeight;bar.style.transform='scaleX('+(max?scrollY/max:0)+')';
+  rate+=((1+Math.max(-12,Math.min(12,v*.35)))-rate)*.08;v*=.88;if(mqa)mqa.playbackRate=rate;
+  requestAnimationFrame(loop)})();
+ // spotlight on cards
+ $$('.card,.pillar,.stage,.manifesto').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
+ // magnetic buttons
+ $$('.btn,.quick a,#dotOrb').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.translate=(e.clientX-r.left-r.width/2)*.22+'px '+(e.clientY-r.top-r.height/2)*.35+'px'});b.addEventListener('pointerleave',()=>b.style.translate='')});
+}
 
-/* ===== 5. WHATSAPP CONTACT FORM ===== */
-let who = 'Brand / Business';
-$$('.seg button').forEach(b => b.onclick = () => {
-  $$('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  who = b.dataset.who;
-});
-$('#waForm').onsubmit = e => {
-  e.preventDefault();
-  const f = e.target;
-  const text = `Hi ipause! I'm ${f.name.value} (${who}).\n\n${f.msg.value}`;
-  window.open('https://wa.me/201114850738?text=' + encodeURIComponent(text), '_blank');
-};
+// ===== scroll story: counter-moving type, hero fade =====
+if(!rm){
+ const xs=$$('[data-x]'),h1=$('#h1'),c=(v,a,b)=>Math.max(a,Math.min(b,v));
+ (function sc(){
+  xs.forEach(x=>{const r=x.parentNode.getBoundingClientRect();x.style.transform='translateX('+(-(r.top-innerHeight*.5)*.35*(+x.dataset.x))+'px)'});
+  h1.style.transform='translateY('+scrollY*.22+'px)';h1.style.opacity=c(1-scrollY/(innerHeight*.9),0,1);
+  requestAnimationFrame(sc)})();
+}
 </script>
 </body>
 </html>
