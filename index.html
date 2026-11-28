@@ -198,7 +198,7 @@ header .btn{font-family:var(--ui);font-weight:600;font-size:.92rem;padding:10px 
 }
 .dm-actions button:hover,.dm-actions a:hover{border-color:var(--or);color:var(--or)}
 
-/* ===== HERO WITH "Add a heading 3.png" COVER IMAGE (SOFTER OPACITY FOR CLEARER CONTENT) ===== */
+/* ===== HERO WITH "Add a heading 3.png" COVER IMAGE ===== */
 .hero{
  padding:84px 0 116px;border:0;position:relative;overflow:hidden;
  min-height:min(86svh,800px);display:flex;align-items:center;
@@ -258,8 +258,9 @@ body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 .sec-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .sec-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;scale:1.18}
 .sec-bg::after{content:"";position:absolute;inset:0}
-#agency .sec-bg img{opacity:.38}
-#agency .sec-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,.82) 45%,rgba(11,11,11,.92) 100%)}
+/* Creative Services: website cover.png clearly visible */
+#agency .sec-bg img{opacity:.74}
+#agency .sec-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.26) 0%,rgba(11,11,11,.42) 50%,rgba(11,11,11,.58) 100%)}
 #edutainment .sec-bg img{opacity:.68}
 #edutainment .sec-bg::after{background:linear-gradient(180deg,rgba(244,244,244,.34) 0%,rgba(244,244,244,.48) 50%,rgba(244,244,244,.62) 100%)}
 #agency .wrap,#agency .bigrow,#edutainment .wrap,#edutainment .bigrow{position:relative;z-index:2}
@@ -314,7 +315,7 @@ body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @media(max-width:600px){.tabs{grid-template-columns:1fr}}
 .tab{
  text-align:left;padding:20px 22px;border:1px solid var(--line);border-radius:20px;
- background:rgba(11,11,11,.55);backdrop-filter:blur(8px);
+ background:rgba(11,11,11,.68);backdrop-filter:blur(8px);
  color:var(--fg);font:600 1.05rem var(--body);cursor:pointer;transition:.25s;
 }
 .tab[aria-selected=true]{background:var(--or);border-color:var(--or);color:#0B0B0B}
@@ -379,7 +380,7 @@ body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 @media(max-width:560px){.cards{grid-template-columns:1fr;gap:16px}}
 .card{
  padding:28px;border:1px solid var(--line);border-radius:24px;
- background:rgba(11,11,11,.62);backdrop-filter:blur(8px);transition:.3s;
+ background:rgba(11,11,11,.7);backdrop-filter:blur(8px);transition:.3s;
 }
 .card:hover{border-color:var(--or);transform:translateY(-4px)}
 .card p{font-size:.92rem;opacity:.9;line-height:1.7;margin-top:10px}
@@ -474,29 +475,6 @@ footer{background:#050505;color:#FBF7F1;border-top:1px solid rgba(251,247,241,.1
 @media(max-width:640px){
  footer{padding:36px 0 calc(110px + env(safe-area-inset-bottom))}
  .footbar{padding-right:0}
-}
-
-/* ===== GUIDED TOUR PILL (Bottom-center on desktop, Top-center below header on phones) ===== */
-#pill{
- position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));
- transform:translate(-50%,180%);z-index:115;
- display:flex;gap:8px;padding:8px;border-radius:99px;
- background:var(--fg);box-shadow:0 12px 32px rgba(0,0,0,.4);
- transition:transform .4s cubic-bezier(.2,.8,.2,1);
-}
-#pill.on{transform:translate(-50%,0)}
-#pill button{
- border:0;border-radius:99px;padding:10px 20px;font:600 .86rem var(--body);
- cursor:pointer;background:var(--bg);color:var(--fg);white-space:nowrap;
-}
-#pill button:first-child{background:var(--or);color:#0B0B0B}
-@media(max-width:768px){
- #pill{
-  top:calc(var(--nav) + 12px);
-  bottom:auto;
-  transform:translate(-50%,-220%);
- }
- #pill.on{transform:translate(-50%,0)}
 }
 
 /* ===== PRELOADER (ORANGE WALLPAPER + BOTTOM-LEFT LOGO + 0-100 COUNTER) ===== */
@@ -654,7 +632,6 @@ h2.in .m>span{transform:none}
    </div>
    <div class="dm-actions">
     <button type="button" id="dmTheme">◐ Switch Theme</button>
-    <button type="button" id="dmTour">20-Second Pause Tour</button>
     <a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a>
    </div>
   </div>
@@ -670,7 +647,6 @@ h2.in .m>span{transform:none}
   <p class="lead">ipause is a creative agency and edutainment collective. We pair bold brand strategy for businesses with honest guidance and educational programs built for real growth.</p>
   <div class="ctas">
    <a class="btn fill" href="#agency">Explore Creative Services</a>
-   <button class="btn" id="tour">Take a 20-Second Pause</button>
   </div>
   <!-- QUICK ACCESS STRIP (Linktree replacement) -->
   <div class="quick" id="quick">
@@ -861,8 +837,6 @@ h2.in .m>span{transform:none}
  </div>
 </footer>
 
-<div id="pill" role="group" aria-label="Guided tour controls"><button id="pp" type="button">Pause</button><button id="st" type="button">Stop</button></div>
-
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -909,6 +883,7 @@ function setDotMenu(open){
 dotOrb.onclick=()=>setDotMenu(!dotMenu.classList.contains('open'));
 dotMenu.onclick=e=>{if(e.target===dotMenu)setDotMenu(false)};
 $$('#dotMenu a').forEach(a=>a.onclick=()=>setDotMenu(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')setDotMenu(false)});
 
 // Active section sync across Header, Orange Dot Rail, and Orange Dot Overlay
 const secIds=['top','about','agency','edutainment','store','contact'];
@@ -973,43 +948,6 @@ $('#form').onsubmit=e=>{
  const f=e.target;
  open('https://wa.me/201114850738?text='+encodeURIComponent('Hi ipause! I’m '+f.n.value+' ('+who+').\n\n'+f.m.value),'_blank');
 };
-
-// 20-second guided tour
-let raf,paused=false,el=0,last=0,from=0,dist=0;
-const pill=$('#pill'),DUR=20000;
-const jump=y=>scrollTo({top:y,behavior:'instant'});
-function tick(t){
- if(paused)return;
- el+=t-last;last=t;
- const p=Math.min(el/DUR,1);
- jump(from+dist*p);
- p<1?raf=requestAnimationFrame(tick):stop();
-}
-function begin(){
- setDotMenu(false);stop();jump(0);
- from=0;dist=Math.max(0,document.documentElement.scrollHeight-innerHeight);
- el=0;paused=false;$('#pp').textContent='Pause';
- pill.classList.add('on');
- last=performance.now();raf=requestAnimationFrame(tick);
-}
-function stop(){cancelAnimationFrame(raf);pill.classList.remove('on')}
-$('#tour').onclick=begin;
-$('#dmTour').onclick=begin;
-$('#st').onclick=stop;
-$('#pp').onclick=e=>{
- paused=!paused;
- e.target.textContent=paused?'Resume':'Pause';
- if(!paused){last=performance.now();raf=requestAnimationFrame(tick)}
-};
-['wheel','touchstart','mousedown'].forEach(ev=>addEventListener(ev,e=>{
- if(!pill.classList.contains('on'))return;
- if(e.target.closest('#pill,#dotOrb,#dotMenu'))return;
- stop();
-},{passive:true}));
-addEventListener('keydown',e=>{
- if(e.key==='Escape'){setDotMenu(false);stop()}
- else if(pill.classList.contains('on')&&['ArrowDown','ArrowUp','PageDown','PageUp',' '].includes(e.key))stop();
-});
 
 // ===== ANIMATION & SCROLL-PLAY ENGINE =====
 if(!rm){
