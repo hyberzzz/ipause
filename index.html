@@ -381,7 +381,7 @@ footer{
  background-image:url('ipause%20orange%20site.png');
  background-repeat:no-repeat;
  background-position:left 32px bottom 28px;
- background-size:clamp(160px,24vw,300px) auto;
+ background-size:clamp(90px,11vw,140px) auto;
  color:#0B0B0B;
  display:grid;place-items:center;
  transition:transform .85s cubic-bezier(.7,0,.2,1),visibility .85s;
@@ -395,7 +395,7 @@ footer{
 @media(max-width:640px){
  #load{
   background-position:left 20px bottom 24px;
-  background-size:clamp(140px,42vw,210px) auto;
+  background-size:clamp(76px,24vw,110px) auto;
  }
 }
 
@@ -492,6 +492,73 @@ input:focus,textarea:focus{border-bottom-color:var(--or);outline:none}
 }
 @media(prefers-reduced-motion:reduce){.herobg img{animation:none}.m>span{transform:none!important}.marquee{transform:none}}
 
+
+/* ===== BREATHING ROOM LAYER: same chaos, more air between everything ===== */
+body{line-height:1.7}
+section{padding:clamp(100px,12vw,160px) 0 clamp(120px,14vw,180px)}
+#about{padding-top:0!important}
+#store{padding:clamp(120px,14vw,180px) 0!important}
+.wrap{padding-left:28px;padding-right:28px}
+@media(min-width:961px) and (max-width:1300px){.wrap{padding-right:72px}}
+.hero{padding:90px 0 110px}
+.hero h1{margin-bottom:36px}
+.hero .lead{margin-bottom:40px;font-size:1.08rem}
+.ctas{gap:16px;margin-bottom:52px}
+.quick{gap:14px;padding-top:28px}
+.quick a{min-height:50px;padding:14px 20px}
+.btn{padding:15px 28px}
+.marquee{margin-bottom:96px}
+.split{gap:clamp(40px,6vw,80px)}
+h2{margin-bottom:36px;line-height:1.04}
+.eyebrow{margin-bottom:24px}
+.lead{margin-bottom:44px;opacity:.92;line-height:1.75}
+.block{padding:30px 0}
+.pillars{gap:24px;margin-top:64px}
+.pillar{padding:32px 28px}
+.manifesto{gap:36px}
+.bigrow{padding-bottom:40px}
+.bigrow+.wrap{margin-top:48px}
+.tabs{gap:16px;margin-top:44px}
+.panel{padding:48px 0}
+.steps{gap:16px;margin-top:32px}
+.steps li{padding:20px}
+.cards{gap:24px;margin:64px 0 48px}
+.card{padding:30px}
+.card p,.pillar p{margin-top:12px;opacity:.9;line-height:1.7}
+.feature{padding:clamp(28px,5vw,56px);margin:48px 0}
+.stages{gap:24px;margin:36px 0}
+.stage{padding:26px}
+.brand-edu-grid{gap:40px}
+.edu-pills{gap:12px;margin-top:22px}
+.tags{gap:14px;margin-top:26px}
+.secnum{margin-bottom:36px}
+.links{gap:16px}
+.links a{padding:14px 0}
+form{gap:18px}
+#agency .sec-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.7) 0%,rgba(11,11,11,.82) 45%,rgba(11,11,11,.92) 100%)}
+footer{padding:48px 0}
+@media(max-width:700px){
+ section{padding:84px 0 100px}
+ .wrap{padding-left:22px;padding-right:22px}
+ .pillars,.cards,.stages{gap:18px}
+ .hero{padding:64px 0 80px}
+}
+
+/* ===== SCROLL-PLAY LAYER ===== */
+.sw{opacity:.16;transition:opacity .4s}.sw.on{opacity:1}
+.pillar.rv,.card.rv,.stage.rv{transform:translateY(64px) rotate(var(--r,2.5deg));transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+.pillar.rv:nth-child(even),.card.rv:nth-child(even),.stage.rv:nth-child(even){--r:-2.5deg}
+.pillar.rv.in,.card.rv.in,.stage.rv.in{transform:none}
+.feature.rv,.manifesto.rv{transform:translateY(80px) scale(.95)}
+.feature.rv.in,.manifesto.rv.in{transform:none}
+.hero h1 .w{transition:translate .3s cubic-bezier(.2,.9,.3,1.4),color .3s}
+.hero h1 .w:hover{translate:0 -10px;color:var(--or)}
+.sec-bg img{scale:1.2}
+.cue{position:absolute;left:28px;bottom:26px;z-index:3;display:flex;align-items:center;gap:14px;font:500 .78rem var(--serif);letter-spacing:.18em;text-transform:uppercase;transition:opacity .4s}
+.cue i{width:1px;height:48px;background:var(--line);position:relative;overflow:hidden}
+.cue i::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--or);animation:cue 1.6s ease-in infinite}
+@keyframes cue{to{top:110%}}
+@media(prefers-reduced-motion:reduce){.sw{opacity:1}.cue{display:none}}
 </style>
 </head>
 <body>
@@ -742,7 +809,7 @@ input:focus,textarea:focus{border-bottom-color:var(--or);outline:none}
   <div>
    <p class="eyebrow" style="margin-bottom:6px">Direct</p>
    <ul class="links" style="margin-top:0">
-    <li><a href="mailto:ipause.co@icloud.com"><span>ipause.co@icloud.com</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
+    <li><a href="mailto:hello@ipause.cc"><span>hello@ipause.cc</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
     <li><a href="https://wa.me/201114850738" target="_blank" rel="noopener"><span>WhatsApp: +20 111 485 0738</span><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5"/></svg></a></li>
    </ul>
    <p class="eyebrow" style="margin-top:32px;margin-bottom:6px">Quick forms & profile</p>
@@ -915,6 +982,33 @@ if(!rm){
  });
 })();
 
+
+// ===== scroll-play: word-by-word text scrub, scramble labels, parallax, velocity tilt, scroll cue =====
+(function(){
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const $$=q=>[...document.querySelectorAll(q)],q1=q=>document.querySelector(q),c=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const sc=[];
+ $$('section:not(.hero) .lead,#about .block p').forEach(el=>{if(el.children.length)return;
+  el.innerHTML=el.textContent.trim().split(/\s+/).map(x=>'<span class="sw">'+x+'</span>').join(' ');sc.push({w:[...el.children],n:-1,el})});
+ const L='abcdefghijklmnopqrstuvwxyz';
+ function scr(el){const t=el.textContent,t0=performance.now();(function f(n){const p=(n-t0)/700;
+  el.textContent=[...t].map((ch,i)=>ch===' '||p>i/t.length*.8+.2?ch:L[Math.random()*26|0]).join('');
+  p<1?requestAnimationFrame(f):el.textContent=t})(t0)}
+ const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){scr(e.target);io2.unobserve(e.target)}}),{threshold:.6});
+ $$('.eyebrow,.secnum span').filter(e=>!e.children.length).forEach(e=>io2.observe(e));
+ q1('.hero').insertAdjacentHTML('beforeend','<div class="cue"><i></i><span>scroll</span></div>');
+ const cue=q1('.cue'),hb=q1('.herobg img'),bg=$$('.sec-bg img'),br=$$('.bigrow'),mq=q1('.marquee');
+ let ly=scrollY,v=0;
+ (function t(){
+  const y=scrollY;v+=(y-ly-v)*.2;ly=y;const rot=c(v*.06,-3,3);
+  br.forEach(b=>b.style.rotate=rot+'deg');if(mq)mq.style.rotate=rot*.4+'deg';
+  if(hb)hb.style.translate='0 '+y*.15+'px';
+  bg.forEach(i=>{const r=i.parentNode.getBoundingClientRect();i.style.translate='0 '+c((r.top+r.height/2-innerHeight/2)*-.06,-120,120)+'px'});
+  sc.forEach(s=>{const r=s.el.getBoundingClientRect(),n=Math.round(c((innerHeight*.88-r.top)/(innerHeight*.45+r.height),0,1)*s.w.length);
+   if(n!==s.n){s.w.forEach((w,i)=>w.classList.toggle('on',i<n));s.n=n}});
+  cue.style.opacity=y>80?0:1;
+  requestAnimationFrame(t)})();
+})();
 </script>
 </body>
 </html>
