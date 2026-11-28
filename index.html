@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ipause — creative services & educational collective</title>
 <meta name="description" content="ipause is a hybrid creative agency and edutainment collective bridging bold brand strategy with youth empowerment and educational program design.">
+<!-- Website Favicon -->
+<link rel="icon" type="image/png" href="ipause%20black%20site.png">
+<link rel="apple-touch-icon" href="ipause%20black%20site.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Typography: Bricolage Grotesque (headings), Poppins (body), Source Serif 4 (calm upright serif for nav, marquee, eyebrows & footer) -->
@@ -182,7 +185,8 @@ header .btn{font-family:var(--serif);font-style:normal;font-weight:500;font-size
 [data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.5) 0%,rgba(251,247,241,.7) 68%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero h1{font-size:clamp(2.6rem,9.2vw,7.6rem);margin-bottom:24px;text-shadow:0 4px 28px rgba(0,0,0,.22)}
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px)}
+body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 em{font-style:normal;color:var(--or);position:relative;display:inline-block}
 @keyframes up{to{opacity:1;transform:none}}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
@@ -203,7 +207,6 @@ header .btn{font-family:var(--serif);font-style:normal;font-weight:500;font-size
 #agency .sec-bg::after{
  background:linear-gradient(180deg,rgba(11,11,11,.62) 0%,rgba(11,11,11,.76) 45%,rgba(11,11,11,.88) 100%);
 }
-/* Educational Services: website cover 1.png much more visible / less transparent */
 #edutainment .sec-bg img{opacity:.68}
 #edutainment .sec-bg::after{
  background:linear-gradient(180deg,rgba(244,244,244,.34) 0%,rgba(244,244,244,.48) 50%,rgba(244,244,244,.62) 100%);
@@ -369,17 +372,34 @@ footer{
 #pill button:first-child{background:var(--or);color:#0B0B0B}
 .rv{opacity:0;transform:translateY(24px);transition:.8s}.rv.in{opacity:1;transform:none}
 
+/* ===== PRELOADER (ORANGE WALLPAPER + 0-100 COUNTER + SMALL BOTTOM-LEFT LOGO) ===== */
+#load{
+ position:fixed;inset:0;z-index:200;background:var(--or);color:#0B0B0B;
+ display:grid;place-items:center;
+ transition:transform .85s cubic-bezier(.7,0,.2,1),visibility .85s;
+}
+#load.done{transform:translateY(-101%);visibility:hidden;pointer-events:none}
+.load-count{
+ font:700 clamp(2.2rem,5.5vw,4.2rem)/1 var(--head);
+ font-variant-numeric:tabular-nums;
+ letter-spacing:-.03em;
+}
+.load-logo{
+ position:absolute;left:28px;bottom:28px;
+ height:30px;width:auto;display:block;
+}
+@media(max-width:640px){
+ .load-logo{left:20px;bottom:24px;height:24px}
+}
+
 /* ===== ANIMATION LAYER ===== */
-#load{position:fixed;inset:0;z-index:200;background:var(--or);color:#0B0B0B;display:grid;place-items:center;font:800 clamp(3rem,16vw,10rem)/1 var(--head);animation:loadOut .9s cubic-bezier(.7,0,.2,1) 1.5s forwards}
-#load b{animation:pop .8s cubic-bezier(.2,.8,.2,1) both}
-@keyframes loadOut{to{transform:translateY(-101%);visibility:hidden}}
-@keyframes pop{from{opacity:0;transform:scale(.4)}}
 @keyframes draw{to{stroke-dashoffset:0}}
 #bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:120}
 #cur{position:fixed;left:0;top:0;width:20px;height:20px;margin:-10px 0 0 -10px;border:2px solid var(--or);border-radius:50%;z-index:300;pointer-events:none;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(224,115,37,.25)}
 @media(pointer:coarse){#cur{display:none}}
-.ul{position:absolute;left:0;bottom:-.06em;width:100%;height:.14em;fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1s 2.7s forwards}
+.ul{position:absolute;left:0;bottom:-.06em;width:100%;height:.14em;fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260}
+body.loaded .ul{animation:draw 1s 1.15s forwards}
 h2.rv{clip-path:inset(0 0 100% 0);transform:translateY(40px)}
 h2.rv.in{clip-path:inset(-25% -5% -25% -5%);transform:none}
 .card,.pillar,.stage,.manifesto{background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(224,115,37,.22),transparent 70%)}
@@ -400,7 +420,12 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 </style>
 </head>
 <body>
-<div id="load" aria-hidden="true"><b>ipause</b></div><div id="bar"></div><div id="cur"></div>
+<!-- PRELOADER: 0-100 Counter + small bottom-left "ipause orange site.png" -->
+<div id="load" aria-hidden="true">
+ <span class="load-count" id="loadCount">0</span>
+ <img class="load-logo" src="ipause%20orange%20site.png" alt="ipause">
+</div>
+<div id="bar"></div><div id="cur"></div>
 
 <header>
  <div class="wrap">
@@ -676,6 +701,31 @@ section[data-theme]{background:var(--bg);color:var(--fg)}
 
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+// ===== PRELOADER: 0-100 COUNTER -> SLIDE AWAY TO SITE =====
+const loader=$('#load'),loadCount=$('#loadCount');
+function finishLoad(){
+ loader.classList.add('done');
+ document.body.classList.add('loaded');
+}
+if(rm){
+ finishLoad();
+}else{
+ const loadDur=1500,loadStart=performance.now();
+ (function countStep(now){
+  const t=Math.min((now-loadStart)/loadDur,1);
+  // Smooth ease-in-out progress from 0 to 100
+  const eased=t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
+  loadCount.textContent=Math.round(eased*100);
+  if(t<1){
+   requestAnimationFrame(countStep);
+  }else{
+   loadCount.textContent='100';
+   setTimeout(finishLoad,180);
+  }
+ })(loadStart);
+}
 
 // Theme toggle (available inside the bottom-right orange dot menu)
 function toggleTheme(){
@@ -708,9 +758,9 @@ function syncActiveSection(){
 addEventListener('scroll',syncActiveSection,{passive:true});
 syncActiveSection();
 
-// kinetic headline
+// kinetic headline (plays smoothly as soon as preloader reaches 100 and lifts)
 const h=$('#h1');h.innerHTML=h.innerHTML.replace(/(<em>.*?<\/em>)|([^\s<>]+)/g,(m,em,w)=>em?'<span class="w"><em>'+em.slice(4,-5)+'</em></span>':'<span class="w">'+w+'</span>').replace(/<\/span>(?=<span)/g,'</span> ');
-$$('.w').forEach((w,i)=>w.style.animationDelay=1.5+i*.09+'s');
+$$('.w').forEach((w,i)=>w.style.animationDelay=.18+i*.08+'s');
 $('#h1 em').insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8Q50 0 100 7T198 5"/></svg>');
 
 // marquee (all-white upright serif slogan strip)
@@ -745,7 +795,6 @@ addEventListener('keydown',e=>{
 });
 
 // ===== animation engine: cursor, scroll progress, velocity marquee, spotlight, magnetic buttons =====
-const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!rm){
  const cur=$('#cur'),bar=$('#bar'),mqa=$('#mq').getAnimations()[0];
  let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,ly=scrollY,v=0,rate=1;
