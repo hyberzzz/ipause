@@ -8,8 +8,6 @@
 <!-- Website Favicon -->
 <link rel="icon" type="image/png" href="ipause%20black%20site.png">
 <link rel="apple-touch-icon" href="ipause%20black%20site.png">
-<!-- Preload preloader wallpaper logo -->
-<link rel="preload" as="image" href="ipause%20orange%20site.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <!-- Typography: Bricolage Grotesque (headings), Poppins (body), Space Grotesk (matching UI sans) -->
@@ -198,7 +196,7 @@ header .btn{font-family:var(--ui);font-weight:600;font-size:.92rem;padding:10px 
 }
 .dm-actions button:hover,.dm-actions a:hover{border-color:var(--or);color:var(--or)}
 
-/* ===== HERO WITH "Add a heading 3.png" COVER IMAGE ===== */
+/* ===== HERO WITH "Add a heading 3.png" COVER IMAGE (LESS TRANSPARENT) ===== */
 .hero{
  padding:84px 0 116px;border:0;position:relative;overflow:hidden;
  min-height:min(86svh,800px);display:flex;align-items:center;
@@ -206,17 +204,17 @@ header .btn{font-family:var(--ui);font-weight:600;font-size:.92rem;padding:10px 
 .herobg{position:absolute;inset:0;z-index:0}
 .herobg img{
  width:100%;height:100%;object-fit:cover;object-position:center top;
- opacity:.5;display:block;transition:opacity .4s;
+ opacity:.66;display:block;transition:opacity .4s;
  animation:kb 24s ease-in-out infinite alternate;transform-origin:62% 38%;
 }
 @keyframes kb{to{transform:scale(1.09)}}
 .herobg::after{
  content:"";position:absolute;inset:0;
- background:linear-gradient(180deg,rgba(11,11,11,.42) 0%,rgba(11,11,11,.62) 68%,var(--bg) 100%);
+ background:linear-gradient(180deg,rgba(11,11,11,.34) 0%,rgba(11,11,11,.54) 68%,var(--bg) 100%);
  transition:background .4s;
 }
-[data-theme=light] .herobg img{opacity:.42}
-[data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.56) 0%,rgba(251,247,241,.74) 68%,var(--bg) 100%)}
+[data-theme=light] .herobg img{opacity:.58}
+[data-theme=light] .herobg::after{background:linear-gradient(180deg,rgba(251,247,241,.48) 0%,rgba(251,247,241,.68) 68%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .eyebrow{display:flex;align-items:center;gap:10px}
 .hero .eyebrow::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--or);flex:none}
@@ -224,8 +222,11 @@ header .btn{font-family:var(--ui);font-weight:600;font-size:.92rem;padding:10px 
  font-size:clamp(2.5rem,8.8vw,7.4rem);line-height:.92;letter-spacing:-.04em;
  max-width:15ch;margin-bottom:32px;
 }
-.hero h1 .w{display:inline-block;opacity:0;transform:translateY(40px);transition:translate .3s cubic-bezier(.2,.9,.3,1.4),color .3s}
-body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
+.hero h1 .w{
+ display:inline-block;opacity:0;transform:translateY(40px);
+ animation:up .8s cubic-bezier(.2,.8,.2,1) forwards;
+ transition:translate .3s cubic-bezier(.2,.9,.3,1.4),color .3s;
+}
 @media(hover:hover){.hero h1 .w:hover{translate:0 -10px;color:var(--or)}}
 .hero h1 em{font-style:normal;color:var(--or);position:relative;display:inline-block}
 @keyframes up{to{opacity:1;transform:none}}
@@ -258,9 +259,9 @@ body.loaded .hero h1 .w{animation:up .8s cubic-bezier(.2,.8,.2,1) forwards}
 .sec-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .sec-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;scale:1.18}
 .sec-bg::after{content:"";position:absolute;inset:0}
-/* Creative Services: website cover.png clearly visible */
-#agency .sec-bg img{opacity:.74}
-#agency .sec-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.26) 0%,rgba(11,11,11,.42) 50%,rgba(11,11,11,.58) 100%)}
+/* Creative Services: website cover.png slightly more transparent */
+#agency .sec-bg img{opacity:.54}
+#agency .sec-bg::after{background:linear-gradient(180deg,rgba(11,11,11,.44) 0%,rgba(11,11,11,.58) 50%,rgba(11,11,11,.74) 100%)}
 #edutainment .sec-bg img{opacity:.68}
 #edutainment .sec-bg::after{background:linear-gradient(180deg,rgba(244,244,244,.34) 0%,rgba(244,244,244,.48) 50%,rgba(244,244,244,.62) 100%)}
 #agency .wrap,#agency .bigrow,#edutainment .wrap,#edutainment .bigrow{position:relative;z-index:2}
@@ -477,26 +478,6 @@ footer{background:#050505;color:#FBF7F1;border-top:1px solid rgba(251,247,241,.1
  .footbar{padding-right:0}
 }
 
-/* ===== PRELOADER (ORANGE WALLPAPER + BOTTOM-LEFT LOGO + 0-100 COUNTER) ===== */
-#load{
- position:fixed;inset:0;height:100dvh;z-index:200;
- background-color:var(--or);
- background-image:url('ipause%20orange%20site.png');
- background-repeat:no-repeat;
- background-position:left 32px bottom 28px;
- background-size:clamp(90px,11vw,140px) auto;
- color:#0B0B0B;display:grid;place-items:center;
- transition:transform .85s cubic-bezier(.7,0,.2,1),visibility .85s;
-}
-#load.done{transform:translateY(-101%);visibility:hidden;pointer-events:none}
-.load-count{font:700 clamp(2.2rem,5.5vw,4.2rem)/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
-@media(max-width:640px){
- #load{
-  background-position:left 20px bottom calc(24px + env(safe-area-inset-bottom));
-  background-size:clamp(76px,24vw,110px) auto;
- }
-}
-
 /* ===== ANIMATION & SCROLL-PLAY LAYER ===== */
 @keyframes draw{to{stroke-dashoffset:0}}
 #bar{position:fixed;top:0;left:0;right:0;height:3px;background:var(--or);transform-origin:0 50%;transform:scaleX(0);z-index:120}
@@ -507,8 +488,7 @@ footer{background:#050505;color:#FBF7F1;border-top:1px solid rgba(251,247,241,.1
 }
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(224,115,37,.25)}
 @media(pointer:coarse),(hover:none){#cur{display:none}}
-.ul{position:absolute;left:0;bottom:-.06em;width:100%;height:.14em;fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260}
-body.loaded .ul{animation:draw 1s 1.15s forwards}
+.ul{position:absolute;left:0;bottom:-.06em;width:100%;height:.14em;fill:none;stroke:var(--or);stroke-width:4;stroke-dasharray:260;stroke-dashoffset:260;animation:draw 1s 1.05s forwards}
 
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -557,16 +537,12 @@ h2.in .m>span{transform:none}
  .hero h1 .w,.rv,.panel,.steps li,.sw{opacity:1;transform:none}
  .m>span{transform:none!important}
  .marquee{transform:none}
- #load,#cur,.cue{display:none}
+ #cur,.cue{display:none}
  .ul{stroke-dashoffset:0}
 }
 </style>
 </head>
 <body>
-<!-- PRELOADER: Orange wallpaper with "ipause orange site.png" baked into bottom-left + 0-100 Counter -->
-<div id="load" aria-hidden="true">
- <span class="load-count" id="loadCount">0</span>
-</div>
 <div id="bar"></div><div id="cur"></div>
 
 <header>
@@ -842,29 +818,6 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const finePointer=matchMedia('(hover:hover) and (pointer:fine)').matches;
 
-// ===== PRELOADER: 0-100 COUNTER -> SLIDE AWAY TO SITE =====
-const loader=$('#load'),loadCount=$('#loadCount');
-function finishLoad(){
- loader.classList.add('done');
- document.body.classList.add('loaded');
-}
-if(rm){
- finishLoad();
-}else{
- const loadDur=1500,loadStart=performance.now();
- (function countStep(now){
-  const t=Math.min((now-loadStart)/loadDur,1);
-  const eased=t<0.5 ? 2*t*t : 1-Math.pow(-2*t+2,2)/2;
-  loadCount.textContent=Math.round(eased*100);
-  if(t<1){
-   requestAnimationFrame(countStep);
-  }else{
-   loadCount.textContent='100';
-   setTimeout(finishLoad,180);
-  }
- })(loadStart);
-}
-
 // Theme toggle (inside bottom-right orange dot menu)
 function toggleTheme(){
  const r=document.documentElement;
@@ -902,7 +855,7 @@ const h=$('#h1');
 h.innerHTML=h.innerHTML
  .replace(/(<em>.*?<\/em>)|([^\s<>]+)/g,(m,em,w)=>em?'<span class="w"><em>'+em.slice(4,-5)+'</em></span>':'<span class="w">'+w+'</span>')
  .replace(/<\/span>(?=<span)/g,'</span> ');
-$$('.w').forEach((w,i)=>w.style.animationDelay=.18+i*.08+'s');
+$$('.w').forEach((w,i)=>w.style.animationDelay=.1+i*.08+'s');
 $('#h1 em').insertAdjacentHTML('beforeend','<svg class="ul" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 8Q50 0 100 7T198 5"/></svg>');
 
 // Marquee
