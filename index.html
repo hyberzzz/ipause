@@ -533,14 +533,15 @@ const ob=$('#orbitBook');
 if(CONFIG.orbitBooking){ob.href=CONFIG.orbitBooking}
 else{ob.setAttribute('aria-disabled','true');ob.firstChild.textContent='Booking opens soon'}
 
-/* typewriter eyebrow + live Cairo clock (from the reference) */
-const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Cairo',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+/* typewriter eyebrow + live clock in the visitor's own city (from the reference) */
+const fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+const tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');const city=(tz.split('/').pop()||'').replace(/_/g,' ').toLowerCase()||'local';
 const clock=$('#clock'),tl=$('#typeLine');
 (async()=>{
  const t=tl.dataset.text,caret=document.createElement('span');caret.className='caret';
  if(!rm){for(let i=1;i<=t.length;i++){tl.textContent=t.slice(0,i);tl.append(caret);await new Promise(r=>setTimeout(r,40+Math.random()*40))}}
  tl.textContent=t;
- const tick=()=>{clock.textContent='[cairo]['+fmt.format(new Date())+']';clock.append(caret)};tick();setInterval(tick,1000);
+ const tick=()=>{clock.textContent='['+city+']['+fmt.format(new Date())+']';clock.append(caret)};tick();setInterval(tick,1000);
 })();
 
 /* dot orb menu */
